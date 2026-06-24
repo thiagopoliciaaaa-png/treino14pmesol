@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Treinamento 14 — Tropa de Elite PMES — IDECAN — Soldado</title>
+<style>
+:root{
+  --c-black:#0a0a0b;
+  --c-graphite:#17181a;
+  --c-panel:#1d1f22;
+  --c-gunmetal:#26282c;
+  --c-steel:#3a3d42;
+  --c-border:rgba(255,255,255,0.08);
+  --c-border-strong:rgba(255,255,255,0.16);
+  --c-red:#8a1f1f;
+  --c-red-bright:#c1392b;
+  --c-red-glow:rgba(193,57,43,0.25);
+  --c-gold:#c9a227;
+  --c-gold-soft:rgba(201,162,39,0.14);
+  --c-green:#2f8f4e;
+  --c-green-bright:#3cb86a;
+  --c-green-soft:rgba(60,184,106,0.14);
+  --c-text:#ece9e3;
+  --c-text-dim:#aba89f;
+  --c-text-muted:#7d7a74;
+  --font-display:'Arial Narrow', 'Helvetica Neue Condensed', Arial, sans-serif;
+  --font-body:-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:'Courier New', Consolas, monospace;
+  --radius:4px;
+  --maxw:880px;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(ellipse 1200px 700px at 50% -10%, rgba(138,31,31,0.10), transparent 60%),
+    radial-gradient(ellipse 900px 600px at 100% 100%, rgba(201,162,39,0.05), transparent 60%),
+    var(--c-black);
+  color:var(--c-text);
+  font-family:var(--font-body);
+  line-height:1.55;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+}
+
+.skip-link{
+  position:absolute; left:-9999px; top:0;
+  background:var(--c-gold); color:var(--c-black); padding:10px 16px;
+  font-weight:700; z-index:999; border-radius:var(--radius);
+}
+.skip-link:focus{left:8px; top:8px;}
+
+a, button{ color:inherit; font-family:inherit; }
+button{cursor:pointer;}
+:focus-visible{outline:3px solid var(--c-gold); outline-offset:2px; border-radius:2px;}
+
+.sr-only{
+  position:absolute !important; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+
+/* ===== HEADER ===== */
+.app-header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(10,10,11,0.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--c-border);
+  padding:10px 16px;
+}
+.app-header-inner{
+  max-width:var(--maxw); margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  flex-wrap:wrap;
+}
+.brand-stack{display:flex; flex-direction:column; gap:1px; line-height:1.15;}
+.brand-eyebrow{
+  font-family:var(--font-display); font-weight:700; letter-spacing:0.18em;
+  font-size:11px; text-transform:uppercase; color:var(--c-gold);
+}
+.brand-title{
+  font-family:var(--font-display); font-weight:700; letter-spacing:0.08em;
+  font-size:15px; text-transform:uppercase; color:var(--c-text);
+}
+.header-meta{
+  display:flex; gap:14px; font-size:11px; color:var(--c-text-dim);
+  text-transform:uppercase; letter-spacing:0.06em; font-family:var(--font-display);
+}
+.header-progress-track{
+  flex:1 1 100%; height:4px; background:var(--c-gunmetal); border-radius:2px; overflow:hidden; margin-top:8px;
+  display:none;
+}
+.header-progress-track.ativo{display:block;}
+.header-progress-fill{
+  height:100%; background:linear-gradient(90deg, var(--c-red), var(--c-gold));
+  width:0%; transition:width .4s ease;
+}
+
+/* ===== LAYOUT ===== */
+#app{min-height:100vh; display:flex; flex-direction:column;}
+main{flex:1; width:100%;}
+.tela{max-width:var(--maxw); margin:0 auto; padding:28px 16px 60px;}
+[hidden]{display:none !important;}
+
+/* corner-bracket frame, signature element */
+.bracket-frame{position:relative; padding:2px;}
+.bracket-frame::before,.bracket-frame::after,
+.bracket-frame .bk-tr,.bracket-frame .bk-br{
+  content:''; position:absolute; width:18px; height:18px;
+  border-color:var(--c-gold); opacity:0.85;
+}
+.bracket-frame::before{top:-1px; left:-1px; border-top:2px solid; border-left:2px solid;}
+.bracket-frame::after{bottom:-1px; left:-1px; border-bottom:2px solid; border-left:2px solid;}
+.bracket-frame .bk-tr{top:-1px; right:-1px; border-top:2px solid var(--c-gold); border-right:2px solid var(--c-gold); position:absolute;}
+.bracket-frame .bk-br{bottom:-1px; right:-1px; border-bottom:2px solid var(--c-gold); border-right:2px solid var(--c-gold); position:absolute;}
+
+/* ===== TELA INICIAL ===== */
+.tela-inicial{text-align:center;}
+.hero-card{
+  background:linear-gradient(180deg, var(--c-panel), var(--c-graphite));
+  border:1px solid var(--c-border-strong);
+  border-radius:var(--radius);
+  padding:40px 24px 32px;
+  margin-top:18px;
+}
+.hero-tag{
+  font-family:var(--font-display); font-size:12px; letter-spacing:0.3em;
+  text-transform:uppercase; color:var(--c-red-bright); font-weight:700;
+}
+.hero-title{
+  font-family:var(--font-display); font-weight:800; text-transform:uppercase;
+  font-size:clamp(32px,7vw,52px); letter-spacing:0.04em; margin:6px 0 4px;
+  color:var(--c-text);
+}
+.hero-sub{
+  font-family:var(--font-display); font-size:13px; letter-spacing:0.2em;
+  text-transform:uppercase; color:var(--c-gold); font-weight:600; margin-bottom:18px;
+}
+.hero-divider{
+  width:64px; height:2px; background:var(--c-red); margin:18px auto; border:none;
+}
+.hero-info-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:10px; text-align:left; margin:22px 0; font-size:13px;
+}
+.hero-info-grid div{
+  background:var(--c-gunmetal); border:1px solid var(--c-border);
+  border-radius:var(--radius); padding:10px 12px;
+}
+.hero-info-grid strong{display:block; color:var(--c-text-dim); font-size:10px; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:3px; font-family:var(--font-display);}
+.mission-brief{
+  background:var(--c-gold-soft); border:1px solid rgba(201,162,39,0.3);
+  border-radius:var(--radius); padding:16px 18px; margin:22px 0; text-align:left;
+  font-size:14.5px; color:var(--c-text);
+}
+.btn-iniciar{
+  font-family:var(--font-display); font-weight:800; letter-spacing:0.12em;
+  text-transform:uppercase; font-size:16px;
+  background:linear-gradient(180deg, var(--c-red-bright), var(--c-red));
+  color:#fff; border:1px solid rgba(255,255,255,0.2);
+  padding:16px 38px; border-radius:var(--radius); min-height:52px;
+  box-shadow:0 6px 24px var(--c-red-glow);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn-iniciar:hover{transform:translateY(-1px); box-shadow:0 10px 30px var(--c-red-glow);}
+
+/* ===== NAV QUESTOES ===== */
+.questao-nav{
+  display:flex; gap:6px; overflow-x:auto; padding:4px 2px 12px;
+  -webkit-overflow-scrolling:touch;
+}
+.questao-nav button{
+  flex:0 0 auto; width:38px; height:38px; min-height:38px;
+  border-radius:var(--radius); border:1px solid var(--c-border-strong);
+  background:var(--c-gunmetal); color:var(--c-text-dim);
+  font-family:var(--font-display); font-weight:700; font-size:13px;
+  display:flex; align-items:center; justify-content:center;
+}
+.questao-nav button[aria-current="true"]{
+  border-color:var(--c-gold); color:var(--c-gold); background:var(--c-gold-soft);
+  box-shadow:0 0 0 1px var(--c-gold) inset;
+}
+.questao-nav button.resp-correta{background:var(--c-green-soft); border-color:var(--c-green-bright); color:var(--c-green-bright);}
+.questao-nav button.resp-incorreta{background:rgba(193,57,43,0.14); border-color:var(--c-red-bright); color:#e8847a;}
+
+/* ===== PAINEL STATUS ===== */
+.painel-status{
+  display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; font-size:12px;
+  font-family:var(--font-display); text-transform:uppercase; letter-spacing:0.05em;
+}
+.status-chip{
+  background:var(--c-gunmetal); border:1px solid var(--c-border);
+  border-radius:var(--radius); padding:8px 12px; flex:1 1 110px; text-align:center;
+}
+.status-chip b{display:block; font-size:18px; font-family:var(--font-body); letter-spacing:0; margin-top:2px;}
+.status-chip.acertos b{color:var(--c-green-bright);}
+.status-chip.erros b{color:var(--c-red-bright);}
+.status-chip.percentual b{color:var(--c-gold);}
+
+/* ===== QUESTAO CARD ===== */
+.questao-card{
+  background:var(--c-panel); border:1px solid var(--c-border-strong);
+  border-radius:var(--radius); padding:22px 18px 26px; position:relative;
+}
+.questao-meta{
+  display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;
+}
+.tag-meta{
+  font-size:10.5px; text-transform:uppercase; letter-spacing:0.07em;
+  background:var(--c-gunmetal); border:1px solid var(--c-border);
+  color:var(--c-text-dim); padding:4px 9px; border-radius:2px;
+  font-family:var(--font-display); font-weight:600;
+}
+.questao-numero-titulo{
+  font-family:var(--font-display); font-weight:800; text-transform:uppercase;
+  letter-spacing:0.06em; font-size:13px; color:var(--c-red-bright); margin:0 0 8px;
+}
+.questao-enunciado{font-size:16.5px; color:var(--c-text); margin:0 0 20px;}
+
+fieldset.alternativas{border:none; margin:0; padding:0;}
+.alt-opcao{
+  display:flex; align-items:flex-start; gap:12px;
+  background:var(--c-gunmetal); border:1px solid var(--c-border-strong);
+  border-radius:var(--radius); padding:13px 14px; margin-bottom:10px;
+  min-height:44px;
+}
+.alt-opcao label{display:flex; align-items:flex-start; gap:12px; width:100%; cursor:pointer;}
+.alt-opcao input[type="radio"]{
+  width:20px; height:20px; margin-top:1px; accent-color:var(--c-gold); flex:0 0 auto;
+}
+.alt-letra{
+  font-family:var(--font-display); font-weight:800; color:var(--c-text-dim);
+  flex:0 0 22px;
+}
+.alt-texto{flex:1; font-size:15px;}
+.alt-opcao.escolhida{border-color:var(--c-gold);}
+.alt-opcao.opcao-correta{background:var(--c-green-soft); border-color:var(--c-green-bright);}
+.alt-opcao.opcao-incorreta-marcada{background:rgba(193,57,43,0.14); border-color:var(--c-red-bright);}
+.alt-opcao.desabilitada{opacity:0.85;}
+.alt-status-icone{flex:0 0 auto; font-weight:800; font-size:13px;}
+.alt-status-icone.ok{color:var(--c-green-bright);}
+.alt-status-icone.erro{color:var(--c-red-bright);}
+
+/* ===== FEEDBACK ===== */
+.feedback-panel{
+  margin:18px 0; padding:16px 16px; border-radius:var(--radius);
+  font-family:var(--font-display); text-transform:uppercase; letter-spacing:0.05em;
+  font-weight:800; font-size:14px; display:flex; align-items:center; gap:10px;
+}
+.feedback-panel.acerto{background:var(--c-green-soft); border:1px solid var(--c-green-bright); color:var(--c-green-bright);}
+.feedback-panel.erro{background:rgba(193,57,43,0.14); border:1px solid var(--c-red-bright); color:#e8847a;}
+.feedback-gabarito-correto{display:block; font-family:var(--font-body); text-transform:none; font-weight:400; letter-spacing:0; font-size:13.5px; margin-top:4px; color:var(--c-text);}
+
+/* ===== GABARITO ===== */
+.gabarito-panel{
+  margin-top:8px; border-top:1px dashed var(--c-border-strong); padding-top:18px;
+}
+.gabarito-titulo-bloco{
+  display:flex; align-items:center; gap:10px; margin-bottom:14px;
+}
+.gabarito-titulo-bloco h3{
+  font-family:var(--font-display); text-transform:uppercase; letter-spacing:0.1em;
+  font-size:15px; color:var(--c-gold); margin:0;
+}
+.badge-gabarito{
+  font-family:var(--font-display); font-weight:800; font-size:11px;
+  background:var(--c-gold-soft); color:var(--c-gold); border:1px solid var(--c-gold);
+  padding:4px 10px; border-radius:2px; letter-spacing:0.05em;
+}
+.gabarito-comentario .bloco-titulo{
+  font-family:var(--font-display); text-transform:uppercase; letter-spacing:0.07em;
+  font-size:12.5px; color:var(--c-text-dim); margin:20px 0 8px; padding-bottom:6px;
+  border-bottom:1px solid var(--c-border);
+}
+.gabarito-comentario section{margin-bottom:6px;}
+.gabarito-comentario p{margin:0 0 10px; font-size:14.5px;}
+.gabarito-comentario .passo{
+  background:var(--c-gunmetal); border:1px solid var(--c-border);
+  border-radius:var(--radius); padding:12px 14px; margin-bottom:10px;
+}
+.gabarito-comentario .passo-titulo{
+  font-family:var(--font-display); font-size:13px; text-transform:uppercase;
+  letter-spacing:0.04em; color:var(--c-red-bright); margin:0 0 8px;
+}
+.gabarito-comentario .formula{
+  font-family:var(--font-mono); background:var(--c-black); color:var(--c-gold);
+  border:1px solid var(--c-border-strong); border-radius:2px; padding:9px 12px;
+  margin:8px 0 12px; font-size:13.5px; overflow-x:auto; white-space:pre-wrap;
+}
+.gabarito-comentario .lista-passo{margin:0 0 10px; padding-left:20px; font-size:14.5px;}
+.gabarito-comentario .lista-passo li{margin-bottom:5px;}
+.gabarito-comentario .analise-lista{list-style:none; margin:0; padding:0;}
+.gabarito-comentario .analise-lista li{
+  padding:9px 12px; margin-bottom:7px; border-radius:var(--radius); font-size:14px;
+  border:1px solid var(--c-border); background:var(--c-gunmetal);
+}
+.gabarito-comentario .alt-correta{background:var(--c-green-soft); border-color:var(--c-green-bright);}
+.gabarito-comentario .bloco-atencao{
+  background:var(--c-gold-soft); border:1px solid rgba(201,162,39,0.35);
+  border-radius:var(--radius); padding:14px 16px; margin-top:16px;
+}
+.gabarito-comentario .bloco-atencao .bloco-titulo{color:var(--c-gold); border-bottom-color:rgba(201,162,39,0.3);}
+.topico-texto{font-style:italic; color:var(--c-text-dim);}
+
+/* ===== NAVEGACAO BOTOES ===== */
+.navegacao-botoes{
+  display:flex; gap:10px; margin-top:24px; flex-wrap:wrap;
+}
+.btn-nav{
+  flex:1 1 auto; min-height:48px; padding:12px 16px;
+  font-family:var(--font-display); font-weight:700; text-transform:uppercase;
+  letter-spacing:0.06em; font-size:13px; border-radius:var(--radius);
+  border:1px solid var(--c-border-strong); background:var(--c-gunmetal); color:var(--c-text);
+}
+.btn-nav.primario{background:linear-gradient(180deg, var(--c-red-bright), var(--c-red)); color:#fff; border-color:transparent;}
+.btn-nav.dourado{background:linear-gradient(180deg, var(--c-gold), #a3801c); color:#1a1500; border-color:transparent;}
+.btn-nav:disabled{opacity:0.35; cursor:not-allowed;}
+
+/* ===== RESULTADO ===== */
+.resultado-card{text-align:center;}
+.resultado-status{
+  font-family:var(--font-display); font-weight:800; text-transform:uppercase;
+  font-size:clamp(26px,6vw,40px); letter-spacing:0.05em; margin:14px 0 4px;
+}
+.resultado-status.concluida{color:var(--c-green-bright);}
+.resultado-status.falhou{color:var(--c-red-bright);}
+.resultado-sub{
+  font-family:var(--font-display); letter-spacing:0.15em; text-transform:uppercase;
+  font-size:13px; color:var(--c-text-dim); margin-bottom:20px;
+}
+.gauge-wrap{display:flex; justify-content:center; margin:20px 0;}
+.gauge-percent{font-size:30px; font-weight:800; fill:var(--c-text); font-family:var(--font-display);}
+.resultado-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:10px; margin:24px 0; text-align:left;
+}
+.resultado-msg{
+  font-size:15px; padding:16px 18px; border-radius:var(--radius); margin:20px 0; text-align:left;
+}
+.resultado-msg.ok{background:var(--c-green-soft); border:1px solid var(--c-green-bright);}
+.resultado-msg.falha{background:rgba(193,57,43,0.14); border:1px solid var(--c-red-bright);}
+.resultado-botoes{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:20px;}
+
+/* ===== REVISAO ===== */
+.revisao-lista{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+.revisao-item{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  background:var(--c-gunmetal); border:1px solid var(--c-border-strong);
+  border-radius:var(--radius); padding:12px 14px; flex-wrap:wrap;
+}
+.revisao-item.ok{border-left:4px solid var(--c-green-bright);}
+.revisao-item.errou{border-left:4px solid var(--c-red-bright);}
+.revisao-info{font-size:13.5px; color:var(--c-text-dim);}
+.revisao-info strong{color:var(--c-text); font-family:var(--font-display);}
+.btn-mini{
+  font-family:var(--font-display); font-size:12px; font-weight:700; text-transform:uppercase;
+  background:var(--c-panel); border:1px solid var(--c-border-strong); color:var(--c-text);
+  padding:8px 12px; border-radius:var(--radius); min-height:38px;
+}
+
+/* ===== MODAL ===== */
+.modal-backdrop{
+  position:fixed; inset:0; background:rgba(0,0,0,0.78); z-index:200;
+  display:flex; align-items:center; justify-content:center; padding:18px;
+}
+.modal-box{
+  background:var(--c-panel); border:1px solid var(--c-border-strong);
+  border-radius:var(--radius); padding:26px 22px; max-width:420px; width:100%;
+  text-align:center;
+}
+.modal-box h2{
+  font-family:var(--font-display); text-transform:uppercase; letter-spacing:0.08em;
+  font-size:19px; color:var(--c-gold); margin:0 0 14px;
+}
+.modal-box p{font-size:14.5px; margin-bottom:18px;}
+.modal-botoes{display:flex; gap:10px; flex-wrap:wrap; justify-content:center;}
+
+/* ===== FOOTER ===== */
+.app-footer{
+  text-align:center; font-size:11.5px; color:var(--c-text-muted);
+  padding:22px 16px 28px; border-top:1px solid var(--c-border);
+  font-family:var(--font-display); letter-spacing:0.05em; text-transform:uppercase;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:480px){
+  .hero-card{padding:30px 16px 24px;}
+  .questao-card{padding:18px 13px 22px;}
+  .resultado-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+/* progress ring spin-in (CSS only, discreet) */
+@keyframes selo-pop{
+  from{transform:scale(0.85); opacity:0;}
+  to{transform:scale(1); opacity:1;}
+}
+.selo-missao{animation:selo-pop .35s ease-out;}
+</style>
+</head>
+<body>
+<a href="#questao-titulo" class="skip-link">Pular para a questão atual</a>
+
+<header class="app-header">
+  <div class="app-header-inner">
+    <div class="brand-stack">
+      <span class="brand-eyebrow">Tropa de Elite PMES</span>
+      <span class="brand-title">Treinamento 14 &middot; IDECAN &middot; Soldado</span>
+    </div>
+    <div class="header-meta">
+      <span id="header-progresso-texto">0 de 11 respondidas</span>
+    </div>
+    <div class="header-progress-track" id="header-progress-track">
+      <div class="header-progress-fill" id="header-progress-fill"></div>
+    </div>
+  </div>
+</header>
+
+<div id="app">
+<main id="main-content">
+
+  <!-- ===================== TELA INICIAL ===================== -->
+  <section id="tela-inicial" class="tela tela-inicial">
+    <div class="hero-card bracket-frame">
+      <span class="bk-tr" aria-hidden="true"></span>
+      <span class="bk-br" aria-hidden="true"></span>
+      <p class="hero-tag">Curso Intensivo de Questões</p>
+      <h1 class="hero-title">Treinamento 14</h1>
+      <p class="hero-sub">Tropa de Elite PMES &middot; Polícia Militar do Espírito Santo</p>
+      <hr class="hero-divider">
+
+      <div class="hero-info-grid">
+        <div><strong>Banca</strong>IDECAN</div>
+        <div><strong>Cargo</strong>Soldado</div>
+        <div><strong>Questões</strong>11</div>
+        <div><strong>Professor</strong>Thiago Oliveira</div>
+      </div>
+
+      <div class="mission-brief">
+        <strong style="display:block;font-family:var(--font-display);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;color:var(--c-gold);margin-bottom:8px;">Briefing da Missão</strong>
+        Sua missão é resolver as 11 questões e alcançar pelo menos 30% de aproveitamento. Cada resposta será
+        corrigida imediatamente, com acesso ao gabarito integralmente comentado. Desempenho mínimo exigido:
+        <strong>30%</strong> (acertar pelo menos <strong>4 das 11</strong> questões). Tempo livre, sem cronômetro
+        eliminatório.
+      </div>
+
+      <button id="btn-iniciar-missao" class="btn-iniciar">Iniciar Missão</button>
+    </div>
+  </section>
+
+  <!-- ===================== TELA MISSAO (QUESTOES) ===================== -->
+  <section id="tela-missao" class="tela tela-missao" hidden>
+
+    <nav class="questao-nav" aria-label="Navegação das questões" id="questao-nav"></nav>
+
+    <div class="painel-status" id="painel-status">
+      <div class="status-chip acertos"><span>Acertos</span><b id="status-acertos">0</b></div>
+      <div class="status-chip erros"><span>Erros</span><b id="status-erros">0</b></div>
+      <div class="status-chip percentual"><span>Aproveitamento</span><b id="status-percentual">0%</b></div>
+    </div>
+
+    <article class="questao-card" id="questao-card" aria-live="polite">
+      <h2 id="questao-titulo" class="questao-numero-titulo" tabindex="-1">Questão 1 de 11</h2>
+      <div class="questao-meta" id="questao-meta"></div>
+      <p class="questao-enunciado" id="questao-enunciado"></p>
+
+      <fieldset class="alternativas" id="questao-alternativas">
+        <legend class="sr-only">Selecione a alternativa correta</legend>
+      </fieldset>
+
+      <div id="feedback-panel" class="feedback-panel" hidden role="status" aria-live="assertive"></div>
+      <div id="gabarito-panel" class="gabarito-panel" hidden>
+        <div class="gabarito-titulo-bloco">
+          <h3>Gabarito 100% Comentado</h3>
+        </div>
+        <div id="gabarito-comentario" class="gabarito-comentario"></div>
+      </div>
+
+      <div class="navegacao-botoes">
+        <button id="btn-anterior" class="btn-nav" type="button">&larr; Questão Anterior</button>
+        <button id="btn-proxima" class="btn-nav primario" type="button" hidden>Próxima Questão &rarr;</button>
+        <button id="btn-finalizar" class="btn-nav dourado" type="button" hidden>Finalizar Missão</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== TELA RESULTADO ===================== -->
+  <section id="tela-resultado" class="tela tela-resultado" hidden>
+    <div class="resultado-card bracket-frame" id="resultado-card">
+      <span class="bk-tr" aria-hidden="true"></span>
+      <span class="bk-br" aria-hidden="true"></span>
+      <p class="hero-tag" id="resultado-tag">Missão</p>
+      <h2 class="resultado-status" id="resultado-status">Missão Concluída</h2>
+      <p class="resultado-sub" id="resultado-sub">Requisito Alcançado</p>
+
+      <div class="gauge-wrap">
+        <svg width="180" height="180" viewBox="0 0 180 180" id="gauge-svg" role="img" aria-labelledby="gauge-desc">
+          <title id="gauge-desc">Percentual de aproveitamento</title>
+          <circle cx="90" cy="90" r="78" fill="none" stroke="#26282c" stroke-width="14"></circle>
+          <circle cx="90" cy="90" r="78" fill="none" id="gauge-arc" stroke="#2f8f4e" stroke-width="14"
+                  stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="490"
+                  transform="rotate(-90 90 90)"></circle>
+          <text x="90" y="98" text-anchor="middle" class="gauge-percent" id="gauge-texto">0%</text>
+        </svg>
+      </div>
+
+      <div class="resultado-grid" id="resultado-grid">
+        <div class="status-chip acertos"><span>Acertos</span><b id="resultado-acertos">0</b></div>
+        <div class="status-chip erros"><span>Erros</span><b id="resultado-erros">0</b></div>
+        <div class="status-chip percentual"><span>Mínimo exigido</span><b>30%</b></div>
+      </div>
+
+      <div class="resultado-msg" id="resultado-msg"></div>
+
+      <div class="resultado-botoes">
+        <button id="btn-revisar-missao" class="btn-nav dourado" type="button">Revisar Missão</button>
+        <button id="btn-refazer-treinamento" class="btn-nav" type="button">Refazer Treinamento</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TELA REVISAO ===================== -->
+  <section id="tela-revisao" class="tela tela-revisao" hidden>
+    <h2 class="questao-numero-titulo" style="font-size:18px;">Revisão da Missão</h2>
+    <ul class="revisao-lista" id="revisao-lista"></ul>
+    <div class="navegacao-botoes">
+      <button id="btn-voltar-resultado" class="btn-nav" type="button">&larr; Voltar ao Resultado</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  Curso Intensivo de Questões Tropa de Elite PMES<br>
+  Professor Thiago Oliveira
+</footer>
+</div>
+
+<!-- ===================== MODAL RETOMADA ===================== -->
+<div id="modal-retomada" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-retomada-titulo">
+  <div class="modal-box">
+    <h2 id="modal-retomada-titulo">Missão em Andamento Encontrada</h2>
+    <p>Detectamos um progresso salvo neste treinamento. Deseja continuar de onde parou ou começar do zero?</p>
+    <div class="modal-botoes">
+      <button id="btn-continuar-missao" class="btn-nav dourado" type="button">Continuar Missão</button>
+      <button id="btn-reiniciar-do-zero" class="btn-nav" type="button">Reiniciar do Zero</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL CONFIRMA RESET ===================== -->
+<div id="modal-confirma-reset" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-reset-titulo">
+  <div class="modal-box">
+    <h2 id="modal-reset-titulo">Refazer Treinamento?</h2>
+    <p>Isso vai zerar todas as suas respostas, acertos e erros desta missão. Essa ação não pode ser desfeita.</p>
+    <div class="modal-botoes">
+      <button id="btn-confirma-reset" class="btn-nav primario" type="button">Sim, Refazer</button>
+      <button id="btn-cancela-reset" class="btn-nav" type="button">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div id="anuncio-live" class="sr-only" role="status" aria-live="assertive"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =====================================================================
+     DADOS DAS QUESTÕES (injetados a partir do conteúdo fiel dos documentos)
+     ===================================================================== */
+  const questoes = [{"numero": 1, "ano": "2025", "banca": "IDECAN", "orgao": "CBM-DF", "prova": "IDECAN - 2025 - CBM-DF - Bombeiro Militar Geral Operacional", "enunciado": "Em uma urna há 4 cartões de R$ 3,00 e 6 cartões de R$ 1,50. Retiram-se simultaneamente 3 cartões, sem reposição, admitindo-se que todas as seleções de 3 cartões dentre os 10 são igualmente prováveis (amostragem sem reposição equiprovável). Observando que, para totalizar R$ 6,00, a média aritmética dos três valores deve ser R$ 2,00, a probabilidade de que o valor total dos cartões retirados seja exatamente R$ 6,00 é igual a:", "alternativas": {"A": "72/120", "B": "60/120", "C": "24/120", "D": "20/120"}, "correta": "B", "topicoEdital": "Matemática: Probabilidade e Estatística (Conceitos de probabilidade e eventos) misturado com Análise Combinatória.", "comentarioHtml": "<span class=\"badge-gabarito\">GABARITO: B</span><section class=\"bloco-topico\"><h3 class=\"bloco-titulo\">Tópico do Edital</h3><p class=\"topico-texto\">Matemática: Probabilidade e Estatística (Conceitos de probabilidade e eventos) misturado com Análise Combinatória.</p></section><section class=\"bloco-contexto\"><h3 class=\"bloco-titulo\">Contextualização e Fundamento</h3><p>Para o aluno que está começando, questões de probabilidade que envolvem &ldquo;retirar coisas de uma urna&rdquo; parecem um bicho de sete cabeças. Mas a Probabilidade possui uma fórmula geral muito simples e gentil:</p></section><div class=\"formula\">Probabilidade = (O que eu QUERO que aconteça) dividido por (TUDO o que PODE acontecer)</div><section class=\"bloco-contexto\"><p>Nesta questão, a banca IDECAN quer que você faça dois cálculos separados usando Análise Combinatória:</p><ul class=\"lista-passo\"><li>Descobrir TUDO o que pode acontecer: de quantas formas diferentes podemos enfiar a mão na urna e puxar 3 cartões quaisquer, misturados?</li><li>Descobrir O QUE EU QUERO: de quantas formas podemos puxar 3 cartões que, somados, deem exatamente R$ 6,00?</li></ul></section><section class=\"bloco-passos\"><h3 class=\"bloco-titulo\">Passo a Passo</h3><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 1: Entender os dados da urna</h4><p>Temos:</p><ul class=\"lista-passo\"><li>4 cartões que valem R$ 3,00.</li><li>6 cartões que valem R$ 1,50.</li><li>Total na urna = 10 cartões.</li></ul></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 2: Descobrir o total de possibilidades (A parte de baixo da fração)</h4><p>Nós vamos retirar 3 cartões de uma urna que tem 10 cartões. A palavra-chave do enunciado é &ldquo;simultaneamente&rdquo; (ao mesmo tempo). Isso significa que a ordem em que os cartões saem não importa (pegar o cartão A e depois o B é a mesma coisa que pegar o B e depois o A).</p><p>Quando a ordem não importa, usamos a fórmula da <strong>Combinação</strong>. O atalho prático para calcular a Combinação de 10 escolhendo 3 é:</p><ul class=\"lista-passo\"><li>Em cima (multiplique 3 números caindo): 10 x 9 x 8</li><li>Embaixo (fatorial do número de escolhas): 3 x 2 x 1</li></ul><div class=\"formula\">(10 x 9 x 8) / (3 x 2 x 1) = 720 / 6 = <strong>120</strong></div><p>Conclusão do Passo 2: Existem 120 formas diferentes de tirar 3 cartões dessa urna. (Veja que todas as alternativas da questão já têm o 120 na parte de baixo!).</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 3: Descobrir como formar R$ 6,00 (O que nós queremos)</h4><p>Vamos usar a lógica para descobrir quais cartões precisamos puxar para dar exatamente 6 reais. Lembrando que precisamos puxar exatamente 3 cartões.</p><ul class=\"lista-passo\"><li>Tentativa 1: Três cartões de R$ 3,00 &rarr; 3 + 3 + 3 = R$ 9,00 (Passou, não serve).</li><li>Tentativa 2: Dois cartões de R$ 3,00 e um de R$ 1,50 &rarr; 3 + 3 + 1,50 = R$ 7,50 (Passou, não serve).</li><li>Tentativa 3: Um cartão de R$ 3,00 e dois de R$ 1,50 &rarr; 3 + 1,50 + 1,50 = <strong>R$ 6,00</strong>. (BINGO!)</li></ul><p>Para atingir o objetivo, nossa mão tem que puxar <strong>1 cartão de R$ 3,00</strong> E <strong>2 cartões de R$ 1,50</strong>.</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 4: Calcular quantas vezes essa &ldquo;Combinação Mágica&rdquo; acontece</h4><p>Agora vamos calcular as opções para cada tipo de cartão.</p><p><em>Para o cartão de R$ 3,00:</em> Nós precisamos puxar apenas 1 cartão. Como existem 4 opções lá dentro, temos <strong>4 maneiras</strong> de fazer isso.</p><p><em>Para os cartões de R$ 1,50:</em> Nós precisamos puxar 2 cartões. Mas existem 6 opções lá dentro! Fazemos outra continha de Combinação (Combinação de 6 escolhendo 2):</p><ul class=\"lista-passo\"><li>Em cima (2 números caindo): 6 x 5 = 30.</li><li>Embaixo (fatorial de 2): 2 x 1 = 2.</li><li>Dividindo: 30 / 2 = <strong>15 maneiras</strong>.</li></ul><p><em>Juntando tudo:</em> Pela regra da Análise Combinatória, quando precisamos de uma coisa &ldquo;E&rdquo; outra coisa, nós multiplicamos os resultados. 4 maneiras (do cartão de 3) VEZES 15 maneiras (do cartão de 1,50) = 4 x 15 = <strong>60</strong>.</p><p>Conclusão do Passo 4: Existem 60 formas de puxar cartões que somam R$ 6,00.</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 5: Montar a Probabilidade Final</h4><div class=\"formula\">Probabilidade = (O que eu QUERO) / (TUDO o que pode acontecer) = <strong>60 / 120</strong></div></div></section><section class=\"bloco-analise\"><h3 class=\"bloco-titulo\">Análise das Alternativas</h3><ul class=\"analise-lista\"><li class=\"alt-incorreta\"><strong>A)</strong> Incorreta. Esse número provavelmente saiu de um candidato que apenas multiplicou opções de forma aleatória sem usar a fórmula de combinação, ignorando a repetição.</li><li class=\"alt-correta\"><strong>B) Correta.</strong> Representa exatamente os 60 eventos favoráveis divididos pelos 120 eventos totais possíveis.</li><li class=\"alt-incorreta\"><strong>C)</strong> Incorreta. O candidato pode ter calculado apenas a probabilidade de puxar os cartões de R$ 3,00 ou ter errado a multiplicação do passo 4.</li><li class=\"alt-incorreta\"><strong>D)</strong> Incorreta. O candidato pode ter achado que bastava somar as quantidades de cartões sem combiná-las.</li></ul></section><section class=\"bloco-atencao\"><h3 class=\"bloco-titulo\">⚠ Atenção na Prova (Dica IDECAN)</h3><p>1. Reparou no texto &ldquo;a média aritmética dos três valores deve ser R$ 2,00&rdquo;? A IDECAN colocou isso apenas para te assustar e &ldquo;encher linguiça&rdquo;. Você não precisava calcular média nenhuma, bastava focar no objetivo principal: a soma dar R$ 6,00. Bancas como a IDECAN adoram colocar informações técnicas inúteis no meio do texto para cansar o candidato. Filtre o que importa!</p><p>Ganhe tempo! Olhe para as alternativas antes de começar a calcular a questão inteira. Todas elas têm o número <strong>120</strong> na parte de baixo da fração. Isso significa que você NÃO precisava ter perdido tempo fazendo a conta do total de opções da urna (o nosso Passo 2). A própria banca já te deu essa resposta nas alternativas de bandeja! Você só precisava focar em achar o número de cima (o 60). Leia sempre as alternativas antes de calcular!</p></section>"}, {"numero": 2, "ano": "2025", "banca": "IDECAN", "orgao": "CBM-DF", "prova": "IDECAN - 2025 - CBM-DF - Bombeiro Militar Geral Operacional", "enunciado": "Uma empresa possui 6 colaboradores. Será escolhido um comitê formado por qualquer subconjunto não vazio desses colaboradores e, dentre os membros do comitê, será nomeado um coordenador (único). Além disso, será montado um kit de brindes com 3 itens, escolhidos com repetição entre 3 tipos disponíveis. Os itens são indistinguíveis dentro de cada tipo e há estoque ilimitado de cada tipo. As escolhas do (comitê, coordenador) e do kit são independentes. O número total de escolhas distintas do trio (comitê, coordenador, kit) é igual a:", "alternativas": {"A": "1.920.", "B": "1.152.", "C": "1.860.", "D": "3.840."}, "correta": "A", "topicoEdital": "Matemática: Raciocínio Matemático e Probabilidade/Estatística (Análise Combinatória: Princípio Fundamental da Contagem e Combinações).", "comentarioHtml": "<span class=\"badge-gabarito\">GABARITO: A</span><section class=\"bloco-topico\"><h3 class=\"bloco-titulo\">Tópico do Edital</h3><p class=\"topico-texto\">Matemática: Raciocínio Matemático e Probabilidade/Estatística (Análise Combinatória: Princípio Fundamental da Contagem e Combinações).</p></section><section class=\"bloco-contexto\"><h3 class=\"bloco-titulo\">Contextualização e Fundamento</h3><p>Para quem está começando, o tamanho desse enunciado assusta muito. Parece que a banca jogou todas as regras matemáticas de uma vez só! Mas o segredo para resolver questões assim é ter sangue frio e fatiar o problema.</p><p>A própria IDECAN nos deu a chave de ouro quando escreveu: &ldquo;As escolhas do comitê e do kit são <strong>independentes</strong>&rdquo;. Isso significa que temos duas &ldquo;missões&rdquo; completamente separadas para resolver. No final, como o evento exige o comitê &ldquo;E&rdquo; o kit juntos, nós apenas multiplicamos o resultado da Missão 1 pelo resultado da Missão 2.</p><p>Vamos resolver cada missão usando muita lógica e o mínimo de fórmulas possível!</p></section><section class=\"bloco-passos\"><h3 class=\"bloco-titulo\">Passo a Passo</h3><div class=\"passo\"><h4 class=\"passo-titulo\">Missão 1: Escolher o Comitê e o Coordenador</h4><p>Temos 6 funcionários na empresa. O enunciado diz que precisamos formar um grupo (de qualquer tamanho) e que esse grupo terá 1 coordenador.</p><p><em>O &ldquo;Pulo do Gato&rdquo;:</em> Em vez de quebrar a cabeça calculando grupos de 2 pessoas, grupos de 3 pessoas, etc., vamos inverter a ordem para facilitar a vida! Vamos escolher o coordenador PRIMEIRO!</p><p><strong>Escolhendo o Coordenador:</strong> Se temos 6 funcionários, nós temos <strong>6 opções</strong> de pessoas para assumir a vaga de coordenador. (Pronto, o líder já está escolhido e sentado na cadeira dele).</p><p><strong>Escolhendo o resto do Comitê:</strong> Agora sobraram 5 funcionários aguardando na sala. Como o tamanho do comitê é livre, nós vamos olhar para cada um desses 5 funcionários e fazer uma pergunta de &ldquo;Sim ou Não&rdquo; (Entra no comitê ou Fica de fora?).</p><ul class=\"lista-passo\"><li>Funcionário A tem 2 opções (entra ou não entra).</li><li>Funcionário B tem 2 opções.</li><li>Funcionário C tem 2 opções.</li><li>Funcionário D tem 2 opções.</li><li>Funcionário E tem 2 opções.</li></ul><p>Na análise combinatória, nós multiplicamos essas opções: 2 x 2 x 2 x 2 x 2 = <strong>32 combinações</strong> possíveis para o resto do time.</p><p><strong>Total da Missão 1:</strong> Pegamos as opções de coordenador (6) e multiplicamos pelas opções de equipe (32). 6 x 32 = <strong>192 formas diferentes</strong> de montar esse comitê com um coordenador. Guarde esse número!</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Missão 2: Montar o Kit de Brindes</h4><p>Precisamos montar um kit com 3 itens. Temos 3 tipos de itens disponíveis (vamos imaginar que sejam: <strong>Caneca</strong>, <strong>Caneta</strong> e <strong>Chaveiro</strong>). O texto diz que podemos repetir itens!</p><p>Como o número é muito pequeno (3 itens), o jeito mais seguro para o aluno iniciante não errar a fórmula de &ldquo;combinação com repetição&rdquo; é listar os cenários na mão. É rápido e 100% seguro!</p><ul class=\"lista-passo\"><li><strong>Cenário A (Os 3 itens são IGUAIS):</strong> Pode ser: 3 Canecas, 3 Canetas, ou 3 Chaveiros. Temos <strong>3 opções</strong> aqui.</li><li><strong>Cenário B (Os 3 itens são DIFERENTES):</strong> Pode ser apenas: 1 Caneca + 1 Caneta + 1 Chaveiro. Temos <strong>1 opção</strong> aqui.</li><li><strong>Cenário C (2 itens iguais e 1 diferente):</strong></li></ul><ul class=\"lista-passo\"><li>Se a Caneca repetir: 2 Canecas + 1 Caneta OU 2 Canecas + 1 Chaveiro (2 opções)</li><li>Se a Caneta repetir: 2 Canetas + 1 Caneca OU 2 Canetas + 1 Chaveiro (2 opções)</li><li>Se o Chaveiro repetir: 2 Chaveiros + 1 Caneca OU 2 Chaveiros + 1 Caneta (2 opções)</li></ul><p>Totalizando: <strong>6 opções</strong> aqui.</p><p><strong>Total da Missão 2:</strong> Somamos todos os cenários: 3 + 1 + 6 = <strong>10 formas diferentes</strong> de montar o kit de brindes. Guarde esse número!</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Missão Final: Juntar tudo!</h4><p>Pelo Princípio Fundamental da Contagem, quando precisamos combinar eventos independentes (O Comitê &ldquo;E&rdquo; o Kit), nós multiplicamos os resultados parciais. Total de Comitês = 192. Total de Kits = 10.</p><div class=\"formula\">192 x 10 = <strong>1.920 opções totais</strong></div></div></section><section class=\"bloco-analise\"><h3 class=\"bloco-titulo\">Análise das Alternativas</h3><ul class=\"analise-lista\"><li class=\"alt-correta\"><strong>A) Correta.</strong> Traz exatamente o nosso resultado de 1.920.</li><li class=\"alt-incorreta\"><strong>B)</strong> Incorreta. O candidato calculou os 192 comitês, mas na hora de montar o kit não considerou as repetições direito ou errou a lógica de contagem.</li><li class=\"alt-incorreta\"><strong>C)</strong> Incorreta. Típico &ldquo;chute&rdquo; de quem fez a primeira parte (192) e tentou somar ou deduzir valores aleatórios da segunda missão.</li><li class=\"alt-incorreta\"><strong>D)</strong> Incorreta. O candidato pode ter multiplicado por 20 em vez de 10 na hora de montar os kits, errando o Princípio Multiplicativo.</li></ul></section><section class=\"bloco-atencao\"><h3 class=\"bloco-titulo\">⚠ Atenção na Prova (Dica IDECAN)</h3><p>1. Quando uma questão exigir formar um grupo com tamanhos variados e determinar UM líder para esse grupo, <strong>escolha o líder primeiro</strong>! Isso transforma uma questão de nível altíssimo (que exigiria fórmulas de triângulo de Pascal) em uma simples potência de &ldquo;2 x 2 x 2&rdquo;.</p><p>2. Cuidado com o termo &ldquo;indistinguíveis&rdquo;! Se a questão diz que as canetas são indistinguíveis, significa que não importa a ordem que você coloca no kit (Caneta + Caneca é o mesmo kit que Caneca + Caneta). Por isso pudemos listar os cenários da Missão 2 de forma tão simples, sem precisar calcular permutações extras. Fatie a questão que a vitória é certa!</p></section>"}, {"numero": 3, "ano": "2025", "banca": "IDECAN", "orgao": "CBM-DF", "prova": "IDECAN - 2025 - CBM-DF - Bombeiro Militar Geral Operacional", "enunciado": "Em um plano cartesiano, considere a reta <em>r</em>: 3<em>x</em> - 4<em>y</em> + 12 = 0. Seja <em>s</em> a reta paralela a <em>r</em> que passa pelo ponto <em>P</em> (2, &ndash;1). Seja <em>t</em> a reta perpendicular à reta <em>s</em> que passa pelo ponto <em>Q</em> (6, 2). Sendo <em>R</em> (0, 0) um ponto do plano, a distância do ponto <em>R</em> à reta <em>t</em>, em unidades de comprimento, é igual a:", "alternativas": {"A": "6.", "B": "2,6.", "C": "3,6.", "D": "5."}, "correta": "A", "topicoEdital": "Matemática: Geometria (Conceitos geométricos básicos: Pontos, Retas e Plano Cartesiano / Geometria Analítica).", "comentarioHtml": "<span class=\"badge-gabarito\">GABARITO: A</span><section class=\"bloco-topico\"><h3 class=\"bloco-titulo\">Tópico do Edital</h3><p class=\"topico-texto\">Matemática: Geometria (Conceitos geométricos básicos: Pontos, Retas e Plano Cartesiano / Geometria Analítica).</p></section><section class=\"bloco-contexto\"><h3 class=\"bloco-titulo\">Contextualização e Fundamento</h3><p>Para quem está começando, ler esse tanto de letras (reta r, reta s, reta t, ponto P, ponto Q, ponto R) dá vontade de pular a questão na mesma hora. Mas calma! A Geometria Analítica é apenas uma forma de desenhar retas usando equações.</p><p>Vamos traduzir as regras de trânsito dessas retas:</p></section><ul class=\"lista-passo\"><li><strong>O que é &ldquo;Inclinação&rdquo;?</strong> Toda reta tem uma inclinação (chamada de coeficiente angular, ou a letra &ldquo;m&rdquo;). Para descobrir a inclinação de uma reta, o truque é <strong>deixar o &ldquo;y&rdquo; sozinho de um lado da igualdade</strong>. O número que ficar grudado no &ldquo;x&rdquo; será a nossa inclinação.</li><li><strong>Retas Paralelas:</strong> São retas que andam lado a lado e nunca se batem. Matematicamente, isso significa que elas têm <strong>exatamente a mesma inclinação</strong>.</li><li><strong>Retas Perpendiculares:</strong> São retas que se cruzam formando uma cruz perfeita (ângulo de 90 graus). Matematicamente, a inclinação de uma é o &ldquo;inverso negativo&rdquo; da outra (você vira a fração de cabeça para baixo e troca o sinal).</li><li><strong>Equação da Reta:</strong> Quando você tem a inclinação (m) e um ponto por onde a reta passa, você usa a famosa fórmula do &ldquo;Yoyô Mixoxô&rdquo;: y - y<sub>0</sub> = m . (x - x<sub>0</sub>).</li></ul><section class=\"bloco-passos\"><h3 class=\"bloco-titulo\">Passo a Passo</h3><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 1: Descobrir a inclinação da reta &ldquo;r&rdquo;</h4><p>A equação dada foi: 3x - 4y + 12 = 0. Vamos deixar o &ldquo;y&rdquo; sozinho. Passamos o &ldquo;- 4y&rdquo; para o outro lado para ele ficar positivo:</p><div class=\"formula\">3x + 12 = 4y</div><p>Agora, passamos o 4 (que está multiplicando o y) para o outro lado dividindo todo mundo:</p><div class=\"formula\">y = (3/4)x + 12/4 &rarr; y = (3/4)x + 3</div><p>O número que ficou colado no &ldquo;x&rdquo; é o <strong>3/4</strong>. Essa é a inclinação da reta &ldquo;r&rdquo;.</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 2: A pegadinha da reta &ldquo;s&rdquo;</h4><p>O enunciado diz que a reta &ldquo;s&rdquo; é paralela à reta &ldquo;r&rdquo; e passa pelo ponto P (2, -1). Se ela é paralela a &ldquo;r&rdquo;, a inclinação dela também é <strong>3/4</strong>. Nós poderíamos montar a equação da reta &ldquo;s&rdquo; agora mesmo, mas&hellip; <strong>PARE! Leia o resto do enunciado!</strong> A questão quer saber da reta &ldquo;t&rdquo;, que é perpendicular à reta &ldquo;s&rdquo;. Se a reta &ldquo;t&rdquo; é perpendicular à &ldquo;s&rdquo;, ela também será perpendicular à &ldquo;r&rdquo;! Ou seja, o ponto P (2, -1) que a banca te deu não serve para absolutamente NADA na resolução. Foi colocado apenas para te fazer perder tempo fazendo cálculos inúteis. Vamos ignorá-lo!</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 3: Descobrir a inclinação da reta &ldquo;t&rdquo;</h4><p>A reta &ldquo;t&rdquo; é perpendicular à reta &ldquo;s&rdquo; (que tem inclinação 3/4). A regra da perpendicular é: vire a fração de ponta-cabeça e troque o sinal. O 3/4 de ponta-cabeça vira 4/3. Como era positivo, fica negativo. A inclinação da reta &ldquo;t&rdquo; é <strong>- 4/3</strong>.</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 4: Montar a equação da reta &ldquo;t&rdquo;</h4><p>Nós sabemos que a reta &ldquo;t&rdquo; tem inclinação <strong>m = - 4/3</strong> e passa pelo ponto Q <strong>(6, 2)</strong>. No ponto Q, o x<sub>0</sub> vale 6, e o y<sub>0</sub> vale 2. Vamos jogar no &ldquo;Yoyô Mixoxô&rdquo;:</p><div class=\"formula\">y - y<sub>0</sub> = m . (x - x<sub>0</sub>) &rarr; y - 2 = (-4/3) . (x - 6)</div><p>Para fugir da fração, vamos pegar esse &ldquo;3&rdquo; que está dividindo e passar para o outro lado multiplicando tudo:</p><div class=\"formula\">3 . (y - 2) = -4 . (x - 6)</div><p>Fazendo o chuveirinho dos dois lados:</p><div class=\"formula\">3y - 6 = -4x + 24</div><p>Vamos passar todo mundo para a esquerda para deixar igual a zero (Equação Geral). O -4x passa como +4x. O +24 passa como -24.</p><div class=\"formula\">4x + 3y - 6 - 24 = 0 &rarr; <strong>4x + 3y - 30 = 0</strong></div><p>(Pronto, essa é a equação perfeita da reta &ldquo;t&rdquo;).</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 5: Calcular a distância do ponto R até a reta &ldquo;t&rdquo;</h4><p>A questão quer a distância do ponto R (0, 0) até a reta t (4x + 3y - 30 = 0). A fórmula da distância entre ponto e reta é:</p><div class=\"formula\">Distância = |A.x + B.y + C| / &radic;(A&sup2; + B&sup2;)</div><p>Onde A, B e C são os números da equação da reta: A = 4, B = 3, C = -30. E onde x e y são os números do ponto R: x = 0, y = 0.</p><p>Parte de cima da fração (Substituindo o x e y por zero): 4.(0) + 3.(0) - 30 = 0 + 0 - 30 = -30. Como é distância (valor absoluto), não existe distância negativa. O -30 vira <strong>30</strong>.</p><p>Parte de baixo da fração (Raiz de A&sup2; + B&sup2;): A&sup2; é 4&sup2; = 16. B&sup2; é 3&sup2; = 9. 16 + 9 = 25. A raiz quadrada de 25 é <strong>5</strong>.</p><p>Fazendo a divisão final (Cima / Baixo):</p><div class=\"formula\">Distância = 30 / 5 = <strong>6</strong></div></div></section><section class=\"bloco-analise\"><h3 class=\"bloco-titulo\">Análise das Alternativas</h3><ul class=\"analise-lista\"><li class=\"alt-correta\"><strong>A) Correta.</strong> Como calculamos detalhadamente, a distância é exatamente 6.</li><li class=\"alt-incorreta\"><strong>B)</strong> Incorreta. O candidato pode ter se enrolado e usado o ponto P(2, -1) para calcular a distância, caindo na pegadinha.</li><li class=\"alt-incorreta\"><strong>C)</strong> Incorreta. Erro de cálculo na hora de dividir o 30 pelo 5, ou erro no teorema de Pitágoras da parte de baixo.</li><li class=\"alt-incorreta\"><strong>D)</strong> Incorreta. O candidato achou o &ldquo;5&rdquo; na parte de baixo da fórmula (Raiz de 25) e, na pressa, marcou essa alternativa achando que já era a resposta final.</li></ul></section><section class=\"bloco-atencao\"><h3 class=\"bloco-titulo\">⚠ Atenção na Prova (Dica IDECAN)</h3><p><strong>O Lixo Matemático:</strong> A banca IDECAN é especialista em colocar &ldquo;dados lixo&rdquo; no enunciado. O ponto P(2, -1) e a reta &ldquo;s&rdquo; inteira só serviram para te desviar do caminho. Aprenda a rastrear o que a questão REALMENTE pediu (a distância para a reta t). Se a reta &ldquo;t&rdquo; cruza com a &ldquo;r&rdquo; em 90 graus, a &ldquo;s&rdquo; era um intermediário inútil.</p><p><strong>O Trio Pitagórico Salva-Vidas:</strong> Sempre que você for calcular a distância de ponto a reta e os coeficientes A e B da reta forem <strong>3</strong> e <strong>4</strong> (como na nossa equação 4x + 3y - 30 = 0), saiba de cor que a parte de baixo da fórmula (a raiz de A&sup2; + B&sup2;) dará <strong>5</strong>! (É o famoso triângulo 3-4-5). Se os números fossem 6 e 8, a raiz daria 10. Decorar esses &ldquo;Trios Pitagóricos&rdquo; te poupa de fazer cálculos de raiz quadrada no meio da prova!</p></section>"}, {"numero": 4, "ano": "2025", "banca": "IDECAN", "orgao": "CBM-DF", "prova": "IDECAN - 2025 - CBM-DF - Bombeiro Militar Geral de Condutor e Operador de Viaturas", "enunciado": "Para criar a senha de um cofre devem ser utilizadas todas as letras da palavra CANETA, sem repetição de letras. Desse modo, a quantidade de senhas diferentes que começam com a letra C é de:", "alternativas": {"A": "60", "B": "40", "C": "80", "D": "90"}, "correta": "A", "topicoEdital": "Matemática: Raciocínio Matemático (Análise Combinatória: Permutação com elementos repetidos e posições fixas).", "comentarioHtml": "<span class=\"badge-gabarito\">GABARITO: A</span><section class=\"bloco-topico\"><h3 class=\"bloco-titulo\">Tópico do Edital</h3><p class=\"topico-texto\">Matemática: Raciocínio Matemático (Análise Combinatória: Permutação com elementos repetidos e posições fixas).</p></section><section class=\"bloco-contexto\"><h3 class=\"bloco-titulo\">Contextualização e Fundamento</h3><p>Criar senhas reordenando as letras de uma palavra original é a definição clássica de <strong>Anagrama</strong> (Permutação). A regra de ouro da Análise Combinatória para esse tipo de problema é: quem tem lugar fixo garantido não entra no sorteio!</p><p>Nessa questão, a banca nos deu uma palavra com 6 letras e estabeleceu uma condição rígida: a senha <strong>obrigatoriamente</strong> começa com a letra C. Se a primeira posição já tem dono, nós só precisamos nos preocupar em embaralhar o restante das letras nas posições que sobraram. E, claro, sempre mantendo os olhos bem abertos para as letras gêmeas (repetidas) que exigem divisão no cálculo final.</p></section><section class=\"bloco-passos\"><h3 class=\"bloco-titulo\">Passo a Passo</h3><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 1: Fixar a letra exigida e ver quem sobrou</h4><p>A palavra original é <strong>C - A - N - E - T - A</strong>. O enunciado mandou começar com a letra <strong>C</strong>. Como a letra C já está cravada na primeira posição da senha, vamos riscá-la do nosso &ldquo;estoque&rdquo; de letras livres: <s>C</s> - A - N - E - T - A</p><p>O que sobrou para embaralharmos nas outras 5 posições da senha? Sobraram as letras: <strong>A, N, E, T, A</strong>. Temos um total de <strong>5 letras</strong> livres. Isso significa que o topo da nossa fração terá um <strong>5!</strong>.</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 2: Caçar as letras repetidas no grupo livre</h4><p>Agora olhamos <strong>apenas</strong> para o grupo que ficou solto (A, N, E, T, A) e procuramos se alguma letra aparece mais de uma vez. Sim! A letra <strong>&ldquo;A&rdquo;</strong> aparece exatamente 2 vezes. Isso significa que a base da nossa fração terá um <strong>2!</strong>, para evitar que a gente conte a mesma senha duas vezes caso os dois &ldquo;A&rdquo; troquem de lugar entre si.</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 3: Montar a conta e resolver</h4><p>Regra da permutação com repetição: Total solto em cima, repetições embaixo.</p><div class=\"formula\">5! / 2!</div><p>Vamos abrir o 5! até encostar no 2! para podermos cortar:</p><div class=\"formula\">(5 x 4 x 3 x 2!) / 2!</div><p>Cortamos o 2! de cima com o 2! de baixo. Sobrou apenas a multiplicação direta:</p><div class=\"formula\">5 x 4 x 3 = <strong>60</strong></div><p>Existem 60 senhas diferentes que começam com a letra C.</p></div></section><section class=\"bloco-analise\"><h3 class=\"bloco-titulo\">Análise das Alternativas</h3><ul class=\"analise-lista\"><li class=\"alt-correta\"><strong>A) Correta.</strong> Representa exatamente o cálculo da permutação das 5 letras restantes, dividida pela repetição da letra A (120 / 2 = 60).</li><li class=\"alt-incorreta\"><strong>B)</strong> Incorreta. O candidato pode ter subtraído valores incorretamente ou errado a multiplicação do fatorial.</li><li class=\"alt-incorreta\"><strong>C)</strong> Incorreta. O candidato chutou um valor aleatório ou errou a simplificação da fração.</li><li class=\"alt-incorreta\"><strong>D)</strong> Incorreta. Esse número geralmente aparece quando o aluno confunde as fórmulas de arranjo com as de permutação.</li></ul></section><section class=\"bloco-atencao\"><h3 class=\"bloco-titulo\">⚠ Atenção na Prova (Dica IDECAN)</h3><p>Aplique o método <strong>&ldquo;FIXOU, CORTOU!&rdquo;</strong>. O enunciado disse &ldquo;começa com a letra C&rdquo;? Rabaque a letra C da sua prova. Finja que a palavra sempre foi &ldquo;ANETA&rdquo;. Quantas letras tem ANETA? 5 (fatorial em cima: 5!). Tem repetição em ANETA? Sim, dois &ldquo;A&rdquo; (fatorial embaixo: 2!). 120 dividido por 2 dá 60. Você mata a questão em 20 segundos de relógio sem montar nenhuma fórmula complexa!</p></section>"}, {"numero": 5, "ano": "2025", "banca": "IDECAN", "orgao": "CBM-DF", "prova": "IDECAN - 2025 - CBM-DF - Bombeiro Militar Geral de Condutor e Operador de Viaturas", "enunciado": "Um terreno retangular possui 0,021 km de comprimento e 3200 cm de largura. Logo, a medida da área desse terreno em m&sup2; é de:", "alternativas": {"A": "600m2", "B": "632m2", "C": "642m2", "D": "672m2"}, "correta": "D", "topicoEdital": "Matemática: Geometria (Áreas de figuras planas) e Aritmética (Unidades de medida e conversão).", "comentarioHtml": "<span class=\"badge-gabarito\">GABARITO: D</span><section class=\"bloco-topico\"><h3 class=\"bloco-titulo\">Tópico do Edital</h3><p class=\"topico-texto\">Matemática: Geometria (Áreas de figuras planas) e Aritmética (Unidades de medida e conversão).</p></section><section class=\"bloco-contexto\"><h3 class=\"bloco-titulo\">Contextualização e Fundamento</h3><p>O cálculo da área de um terreno retangular é uma das operações mais úteis e diretas da Geometria: basta multiplicar o comprimento pela largura (Base vezes Altura).</p><p>O verdadeiro teste dessa questão não é a geometria, mas a atenção do candidato à &ldquo;salada de unidades&rdquo; que a banca criou. Nós temos o comprimento em quilômetros (km), a largura em centímetros (cm) e a banca quer a resposta final em metros quadrados (m&sup2;).</p><p>A regra de ouro, absoluta e inquebrável, é: <strong>nunca multiplique unidades diferentes</strong>. Antes de armar a conta da área, precisamos converter todas as medidas para a unidade que o enunciado pediu (o metro).</p></section><section class=\"bloco-passos\"><h3 class=\"bloco-titulo\">Passo a Passo</h3><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 1: Organizar os dados e o objetivo</h4><p>Comprimento fornecido: 0,021 km. Largura fornecida: 3200 cm. Objetivo: Área em m&sup2; (metros quadrados). Estratégia: Transformar tudo para metros e, depois, multiplicar.</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 2: Converter o Comprimento (de km para m)</h4><p>A palavra &ldquo;Quilo&rdquo; (km, kg) significa <strong>mil</strong>. Logo, 1 km tem 1000 metros. Para transformar de quilômetro para metro, multiplicamos o valor por 1000. Na prática, multiplicar por 1000 é andar com a vírgula <strong>3 casas para a direita</strong>.</p><p>O número é 0,021. Andando 1 casa: 0,21. Andando 2 casas: 2,1. Andando 3 casas: <strong>21</strong>. O comprimento do terreno é de <strong>21 metros</strong>.</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 3: Converter a Largura (de cm para m)</h4><p>A palavra &ldquo;Centi&rdquo; significa <strong>cem</strong>. Logo, 1 metro tem 100 centímetros. Como estamos fazendo o caminho inverso (de uma unidade pequena para uma grande), nós <strong>dividimos por 100</strong>. Na prática, dividir por 100 é cortar dois zeros do final.</p><p>O número é 3200. Cortando dois zeros: <strong>32</strong>. A largura do terreno é de <strong>32 metros</strong>.</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 4: Calcular a Área final</h4><p>Agora que o terreno tem 21m por 32m, basta multiplicar.</p><div class=\"formula\">Área = 21 x 32 = <strong>672 m&sup2;</strong></div></div></section><section class=\"bloco-analise\"><h3 class=\"bloco-titulo\">Análise das Alternativas</h3><ul class=\"analise-lista\"><li class=\"alt-incorreta\"><strong>A)</strong> Incorreta. Valor aleatório, possivelmente erro ao montar a conta de multiplicação.</li><li class=\"alt-incorreta\"><strong>B)</strong> Incorreta. Erro comum de conta. O candidato pode ter multiplicado rápido demais e se enrolado nas somas parciais da multiplicação (20 x 30 + 1 x 2).</li><li class=\"alt-incorreta\"><strong>C)</strong> Incorreta. Erro na hora de somar os produtos da multiplicação armada (esqueceu de pular uma casa antes de somar as dezenas).</li><li class=\"alt-correta\"><strong>D) Correta.</strong> Representa exatamente a multiplicação após as conversões corretas (21 x 32).</li></ul></section><section class=\"bloco-atencao\"><h3 class=\"bloco-titulo\">⚠ Atenção na Prova (Dica IDECAN)</h3><p>Sempre que enfrentar unidades de medida na IDECAN, desenhe a famosa tabelinha de conversão no cantinho da prova para não errar a quantidade de zeros: <strong>km &mdash; hm &mdash; dam &mdash; M &mdash; dm &mdash; cm &mdash; mm</strong></p><p>Do km para o <strong>M</strong>, você pula 3 casinhas para a direita. Logo, a vírgula anda 3 vezes para a direita (0,021 &rarr; 21).</p><p>Do cm para o <strong>M</strong>, você volta 2 casinhas para a esquerda. Logo, corta 2 zeros ou anda 2 vezes com a vírgula para a esquerda (3200 &rarr; 32). Visualizar o caminho na tabela evita brancos e erros de divisão ou multiplicação sob a pressão do tempo.</p></section>"}, {"numero": 6, "ano": "2025", "banca": "IDECAN", "orgao": "CBM-DF", "prova": "IDECAN - 2025 - CBM-DF - Bombeiro Militar Geral de Condutor e Operador de Viaturas", "enunciado": "Francisco escreveu uma sequência numérica de três termos consecutivos: 28, ___, 44, sendo esta uma progressão aritmética. Porém, o termo do meio foi apagado e Francisco ficou curioso para saber o resultado da soma dos 20 primeiros termos dessa sequência. Então, a soma dos 20 primeiros termos dessa progressão aritmética seria:", "alternativas": {"A": "2080", "B": "3204", "C": "3428", "D": "3896"}, "correta": "A", "topicoEdital": "Álgebra / Sequências Lógicas (Progressão Aritmética - P.A.).", "comentarioHtml": "<span class=\"badge-gabarito\">GABARITO: A</span><section class=\"bloco-topico\"><h3 class=\"bloco-titulo\">Tópico do Edital</h3><p class=\"topico-texto\">Álgebra / Sequências Lógicas (Progressão Aritmética - P.A.).</p></section><section class=\"bloco-contexto\"><h3 class=\"bloco-titulo\">Contextualização e Fundamento</h3><p>Uma Progressão Aritmética (P.A.) nada mais é do que uma escada onde todos os degraus têm exatamente a mesma altura. Se você pula 5 números do primeiro para o segundo, vai pular mais 5 para o terceiro, e assim por diante. O tamanho desse &ldquo;pulo&rdquo; é chamado de <strong>Razão (r)</strong>.</p><p>Quando a banca pede a <strong>Soma dos Termos</strong> de uma P.A. muito longa (como somar 20 números de uma vez), nós não perdemos tempo fazendo a conta na mão. Usamos a famosa fórmula de Gauss, que consiste em um truque genial: você junta o primeiro termo com o último termo, e multiplica pela metade da quantidade de pares que se formam.</p><p>Para resolver o problema do Francisco, a nossa missão será dividida em três partes rápidas:</p></section><ul class=\"lista-passo\"><li>Descobrir de qual tamanho é o &ldquo;pulo&rdquo; dessa sequência.</li><li>Descobrir qual é o valor numérico que está lá no 20&ordm; degrau.</li><li>Somar tudo com a fórmula.</li></ul><section class=\"bloco-passos\"><h3 class=\"bloco-titulo\">Passo a Passo</h3><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 1: Descobrir o termo do meio e a Razão (o tamanho do pulo)</h4><p>A sequência dada é: <strong>28, ___, 44</strong>. Nós temos um buraco no meio. A distância total entre o 28 e o 44 é de 16 unidades (44 menos 28). Como existem dois &ldquo;pulos&rdquo; para chegar até lá (do 28 para o buraco, e do buraco para o 44), basta dividir essa distância na metade! 16 dividido por 2 = <strong>8</strong>.</p><p>Pronto! A nossa Razão (r) é 8. O pulo é de 8 em 8. O termo do meio seria 28 + 8 = <strong>36</strong>. (A sequência é 28, 36, 44...).</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 2: Encontrar o 20&ordm; termo da sequência (a&#8322;&#8320;)</h4><p>Nós conhecemos o primeiro cara da fila (a<sub>1</sub> = 28) e sabemos que o pulo é 8 (r = 8). Para chegar no 20&ordm; termo, você não dá 20 pulos; você dá <strong>19 pulos</strong>, porque você já está pisando no primeiro degrau!</p><p>Fórmula do Termo Geral: <strong>a<sub>20</sub> = a<sub>1</sub> + 19 vezes a Razão</strong></p><div class=\"formula\">a<sub>20</sub> = 28 + 19 x 8</div><p>Fazendo a multiplicação primeiro: 19 x 8 = 152. Agora somamos com o primeiro degrau:</p><div class=\"formula\">a<sub>20</sub> = 28 + 152 = <strong>180</strong></div><p>Descobrimos que o número que está sentado na 20&ordf; posição é o 180.</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 3: Calcular a Soma de todos os 20 termos (S&#8322;&#8320;)</h4><p>A regra de ouro da soma da P.A. é: <strong>(Primeiro + Último) vezes a Quantidade, dividido por 2</strong>.</p><div class=\"formula\">S = (a<sub>1</sub> + a<sub>n</sub>) x n / 2</div><ul class=\"lista-passo\"><li>a<sub>1</sub> (Primeiro termo) = 28</li><li>a<sub>n</sub> (Último termo, que é o 20&ordm;) = 180</li><li>n (Quantidade de termos) = 20</li></ul><p>Montando a conta:</p><div class=\"formula\">S = (28 + 180) x 20 / 2 &rarr; S = 208 x 20 / 2</div><p>Para facilitar a vida, podemos simplificar o 20 dividindo ele por 2 logo de cara. O 20 vira 10.</p><div class=\"formula\">S = 208 x 10 = <strong>2080</strong></div></div></section><section class=\"bloco-analise\"><h3 class=\"bloco-titulo\">Análise das Alternativas</h3><ul class=\"analise-lista\"><li class=\"alt-correta\"><strong>A) Correta.</strong> Demonstra o cálculo perfeito de 208 x 10 = 2080.</li><li class=\"alt-incorreta\"><strong>B)</strong> Incorreta. O candidato pode ter calculado a razão errada (achando que o pulo era 16 inteiro, ignorando o termo do meio) e multiplicado os valores equivocados.</li><li class=\"alt-incorreta\"><strong>C)</strong> Incorreta. O candidato encontrou o 20&ordm; termo (180), mas na hora de aplicar a fórmula da soma, esqueceu de dividir por 2.</li><li class=\"alt-incorreta\"><strong>D)</strong> Incorreta. Número aleatório para preencher alternativa, fruto de confusão nas fórmulas (misturar P.A. com P.G.).</li></ul></section><section class=\"bloco-atencao\"><h3 class=\"bloco-titulo\">⚠ Atenção na Prova (Dica IDECAN)</h3><p>Sempre que a banca te der <strong>três termos consecutivos de uma P.A.</strong> com um buraco no meio (tipo A, ___, C), saiba que o termo do meio é <strong>Sempre a Média</strong> dos dois das pontas! Se a ponta é 28 e 44, você soma os dois: 28 + 44 = 72. Divide por 2: 36. Assim você acha o termo central (36) na velocidade da luz, sem precisar quebrar a cabeça com o tamanho da razão no início. Esse &ldquo;Termo Central&rdquo; é a ferramenta mais rápida da álgebra em concursos!</p></section>"}, {"numero": 7, "ano": "2025", "banca": "IDECAN", "orgao": "CBM-DF", "prova": "IDECAN - 2025 - CBM-DF - Bombeiro Militar Geral de Condutor e Operador de Viaturas", "enunciado": "A soma dos termos da progressão geométrica a seguir: (6, 12, 24, ..., 3072) é igual a:", "alternativas": {"A": "5424", "B": "6138", "C": "7346", "D": "8920"}, "correta": "B", "topicoEdital": "Matemática: Álgebra / Sequências Lógicas (Progressão Geométrica - P.G.).", "comentarioHtml": "<span class=\"badge-gabarito\">GABARITO: B</span><section class=\"bloco-topico\"><h3 class=\"bloco-titulo\">Tópico do Edital</h3><p class=\"topico-texto\">Matemática: Álgebra / Sequências Lógicas (Progressão Geométrica - P.G.).</p></section><section class=\"bloco-contexto\"><h3 class=\"bloco-titulo\">Contextualização e Fundamento</h3><p>Diferente da Progressão Aritmética (onde os números sobem somando), a Progressão Geométrica (P.G.) avança por meio de multiplicações sucessivas. O número que multiplica cada degrau é chamado de <strong>Razão (q)</strong>.</p><p>Para encontrar a soma de uma P.G. que tem fim, a maioria das pessoas tenta primeiro descobrir quantas posições a sequência tem para depois aplicar uma fórmula gigante. No entanto, existe um atalho pouco conhecido que resolve o problema em apenas uma linha quando já conhecemos o primeiro e o último termo da lista. A regra dita: multiplique o último termo pela razão, subtraia o primeiro termo e divida tudo isso pela razão menos um.</p></section><section class=\"bloco-passos\"><h3 class=\"bloco-titulo\">Passo a Passo</h3><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 1: Identificar os componentes da P.G.</h4><p>Olhando para a sequência (6, 12, 24, ..., 3072), separamos os dados necessários:</p><ul class=\"lista-passo\"><li>Primeiro termo (a<sub>1</sub>) = <strong>6</strong></li><li>Último termo (a<sub>n</sub>) = <strong>3072</strong></li><li>Razão (q): Para descobrir por quanto a sequência está multiplicando, dividimos qualquer termo pelo seu anterior. No caso, 12 dividido por 6 = <strong>2</strong>.</li></ul></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 2: Aplicar o atalho da Soma da P.G.</h4><p>Usando a fórmula linear e direta para quando o último termo é conhecido:</p><div class=\"formula\">Soma = [(Último termo x Razão) - Primeiro termo] / (Razão - 1)</div><p>Substituindo os valores encontrados:</p><div class=\"formula\">Soma = [(3072 x 2) - 6] / (2 - 1)</div></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 3: Desenvolver os cálculos</h4><p>Primeiro, fazemos a multiplicação dentro do colchete: 3072 x 2 = <strong>6144</strong></p><p>Agora, subtraímos o primeiro termo (o número 6): 6144 - 6 = <strong>6138</strong></p><p>Por fim, olhamos a parte de baixo da nossa divisão (Razão - 1): 2 - 1 = <strong>1</strong></p><p>Dividindo o resultado de cima pelo de baixo: 6138 / 1 = <strong>6138</strong>.</p></div></section><section class=\"bloco-analise\"><h3 class=\"bloco-titulo\">Análise das Alternativas</h3><ul class=\"analise-lista\"><li class=\"alt-incorreta\"><strong>A)</strong> Incorreta. Esse valor costuma aparecer quando o candidato erra a multiplicação inicial por falta de atenção ou tenta somar os valores finais sem aplicar a razão.</li><li class=\"alt-correta\"><strong>B) Correta.</strong> Corresponde ao cálculo exato do atalho matemático da soma geométrica finita.</li><li class=\"alt-incorreta\"><strong>C)</strong> Incorreta. Erro na identificação da razão (calculando com razão 3, por exemplo) ou na armação da fórmula tradicional.</li><li class=\"alt-incorreta\"><strong>D)</strong> Incorreta. Número alto demais, fruto de confusão conceitual ao confundir a fórmula de P.G. com somas de potências puras.</li></ul></section><section class=\"bloco-atencao\"><h3 class=\"bloco-titulo\">⚠ Atenção na Prova (Dica IDECAN)</h3><p>Memorize essa fórmula alternativa de soma no formato linear: <strong>S = (a<sub>n</sub> x q - a<sub>1</sub>) / (q - 1)</strong>. Em provas com tempo corrido, os candidatos gastam quase três minutos descobrindo que o 3072 é o décimo termo da fila para só então aplicar a fórmula tradicional de soma. Sabendo que a parte de baixo da conta é apenas (q - 1) e a nossa razão era 2, o divisor virou 1. Ou seja, a resposta final foi simplesmente o dobro do último número menos o primeiro. Rápido, preciso e à prova de erros no Word e na prova!</p></section>"}, {"numero": 8, "ano": "2025", "banca": "IDECAN", "orgao": "CBM-DF", "prova": "IDECAN - 2025 - CBM-DF - Bombeiro Militar Geral de Condutor e Operador de Viaturas", "enunciado": "Um entregador de aplicativos precisa sair de um restaurante localizado no ponto A (10, 15) do plano cartesiano e levar um pedido até a casa de um cliente, localizada no ponto B (19, 27). A distância que o entregador deve percorrer, se fosse possível seguir em linha reta do restaurante até a casa do cliente, será de: <em>(Considere cada unidade do plano cartesiano igual a 100 metros).</em>", "alternativas": {"A": "1300 m", "B": "1600 m", "C": "1800 m", "D": "1500 m"}, "correta": "D", "topicoEdital": "Matemática: Geometria (Conceitos geométricos básicos e Geometria Analítica: Distância entre dois pontos).", "comentarioHtml": "<span class=\"badge-gabarito\">GABARITO: D</span><section class=\"bloco-topico\"><h3 class=\"bloco-titulo\">Tópico do Edital</h3><p class=\"topico-texto\">Matemática: Geometria (Conceitos geométricos básicos e Geometria Analítica: Distância entre dois pontos).</p></section><section class=\"bloco-contexto\"><h3 class=\"bloco-titulo\">Contextualização e Fundamento</h3><p>Achar a distância em linha reta entre dois pontos num mapa (ou plano cartesiano) é exatamente a mesma coisa que aplicar o famoso Teorema de Pitágoras.</p><p>Imagine que a linha reta do entregador seja a rampa de um triângulo retângulo (a hipotenusa). Para descobrir o tamanho dessa rampa, nós só precisamos saber quanto ele andou para a frente (na horizontal) e quanto ele subiu (na vertical). Depois de achar essa distância em &ldquo;unidades&rdquo; do mapa, o último passo é apenas traduzir isso para metros, conforme a escala que a banca forneceu.</p></section><section class=\"bloco-passos\"><h3 class=\"bloco-titulo\">Passo a Passo</h3><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 1: Descobrir o deslocamento horizontal (eixo x)</h4><p>O entregador saiu do x = 10 (ponto A) e foi até o x = 19 (ponto B). Distância horizontal: 19 - 10 = <strong>9 unidades</strong>. (Essa é a base do nosso triângulo).</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 2: Descobrir o deslocamento vertical (eixo y)</h4><p>O entregador saiu do y = 15 (ponto A) e foi até o y = 27 (ponto B). Distância vertical: 27 - 15 = <strong>12 unidades</strong>. (Essa é a altura do nosso triângulo).</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 3: Aplicar Pitágoras para achar a linha reta</h4><p>A fórmula da distância (d) é a raiz quadrada da soma dos quadrados dos catetos:</p><div class=\"formula\">d&sup2; = 9&sup2; + 12&sup2; &rarr; d&sup2; = 81 + 144 &rarr; d&sup2; = 225</div><p>Para achar o valor de &ldquo;d&rdquo;, calculamos a raiz quadrada de 225. A raiz de 225 é <strong>15</strong>. O entregador andou 15 unidades no mapa.</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 4: Converter para metros (A escala do mapa)</h4><p>O enunciado avisou: &ldquo;Considere cada unidade do plano cartesiano igual a 100 metros&rdquo;. Se ele andou 15 unidades, multiplicamos esse valor por 100.</p><div class=\"formula\">Distância real = 15 x 100 = <strong>1500 metros</strong></div></div></section><section class=\"bloco-analise\"><h3 class=\"bloco-titulo\">Análise das Alternativas</h3><ul class=\"analise-lista\"><li class=\"alt-incorreta\"><strong>A)</strong> Incorreta. O candidato pode ter errado a subtração dos eixos ou confundido a escala do mapa.</li><li class=\"alt-incorreta\"><strong>B)</strong> Incorreta. Típico erro de cálculo ao tentar extrair a raiz quadrada final de forma apressada.</li><li class=\"alt-incorreta\"><strong>C)</strong> Incorreta. O candidato pode ter simplesmente somado os valores dos eixos (9 + 12 = 21) ou feito alguma confusão sem aplicar o Teorema de Pitágoras.</li><li class=\"alt-correta\"><strong>D) Correta.</strong> Demonstra o cálculo perfeito de Pitágoras (resultando em 15 unidades) e a conversão final para metros (1500).</li></ul></section><section class=\"bloco-atencao\"><h3 class=\"bloco-titulo\">⚠ Atenção na Prova (Dica IDECAN)</h3><p>Lembra daquele atalho do &ldquo;Trio Pitagórico 3-4-5&rdquo; que vimos nas questões anteriores? Ele salva vidas aqui de novo! No Passo 1 e no Passo 2, nós descobrimos que os lados do triângulo eram <strong>9 e 12</strong>. Observe bem: o 9 é a mesma coisa que (3 x 3). O 12 é a mesma coisa que (4 x 3). Se os catetos são múltiplos de 3 e de 4, a nossa hipotenusa obrigatoriamente será o múltiplo de 5! Basta multiplicar (5 x 3) e acharemos o <strong>15</strong> instantaneamente, sem precisar calcular quadrado de 12 ou sofrer para encontrar a raiz quadrada de 225 na hora do nervosismo. Conhecer o triângulo 3-4-5 é a maior arma secreta da geometria para concursos!</p></section>"}, {"numero": 9, "ano": "2025", "banca": "IDECAN", "orgao": "CBM-DF", "prova": "IDECAN - 2025 - CBM-DF - Bombeiro Militar Geral de Condutor e Operador de Viaturas", "enunciado": "Em uma caixa há 5 fichas vermelhas, 3 fichas azuis e 2 fichas verdes. Retira-se ao acaso uma ficha dessa caixa. Se retiramos 3 fichas sem reposição, a probabilidade de exatamente 2 serem vermelhas é de:", "alternativas": {"A": "1/12", "B": "7/12", "C": "5/12", "D": "7/10"}, "correta": "C", "topicoEdital": "Matemática: Probabilidade e Estatística (Conceitos de probabilidade e eventos) misturado com Análise Combinatória.", "comentarioHtml": "<span class=\"badge-gabarito\">GABARITO: C</span><section class=\"bloco-topico\"><h3 class=\"bloco-titulo\">Tópico do Edital</h3><p class=\"topico-texto\">Matemática: Probabilidade e Estatística (Conceitos de probabilidade e eventos) misturado com Análise Combinatória.</p></section><section class=\"bloco-contexto\"><h3 class=\"bloco-titulo\">Contextualização e Fundamento</h3><p>Questões que pedem para sortear objetos de dentro de uma caixa ou urna são o coração da Probabilidade em concursos. A regra básica é aquela que já vimos: <strong>Probabilidade = (O que eu quero) / (Tudo o que pode acontecer)</strong>.</p><p>O grande detalhe dessa questão está na palavra &ldquo;exatamente&rdquo;. Se a banca mandou você puxar 3 fichas, e exigiu que &ldquo;exatamente 2&rdquo; sejam vermelhas, isso te obriga logicamente a puxar <strong>2 vermelhas E 1 de outra cor qualquer</strong> (a ficha intrusa).</p><p>Como as fichas são tiradas de uma vez (&ldquo;sem reposição&rdquo; num mesmo pacote), a ordem em que elas saem não faz diferença. Quando a ordem não importa, a nossa ferramenta de cálculo é a <strong>Combinação</strong>.</p></section><section class=\"bloco-passos\"><h3 class=\"bloco-titulo\">Passo a Passo</h3><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 1: Fazer o inventário da caixa</h4><p>Temos lá dentro:</p><ul class=\"lista-passo\"><li>5 vermelhas</li><li>3 azuis</li><li>2 verdes</li><li>Total geral = <strong>10 fichas</strong>.</li></ul><p><em>(Dica: Se nós queremos 2 vermelhas, as azuis e verdes não importam individualmente. Juntando as duas, nós temos um grupo de 5 fichas &ldquo;Não Vermelhas&rdquo;).</em></p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 2: Achar TUDO o que pode acontecer (A parte de baixo da conta)</h4><p>Vamos enfiar a mão na caixa e puxar 3 fichas quaisquer dentre as 10 disponíveis. Cálculo da Combinação de 10 escolhendo 3:</p><ul class=\"lista-passo\"><li>Em cima (três números caindo): 10 x 9 x 8 = 720</li><li>Embaixo (fatorial do 3): 3 x 2 x 1 = 6</li><li>Total = 720 / 6 = <strong>120 formas possíveis</strong>.</li></ul></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 3: Escolher as 2 fichas Vermelhas (O que eu quero - Parte 1)</h4><p>Existem 5 fichas vermelhas na caixa, mas nós só vamos puxar 2. Cálculo da Combinação de 5 escolhendo 2:</p><ul class=\"lista-passo\"><li>Em cima (dois números caindo): 5 x 4 = 20</li><li>Embaixo (fatorial do 2): 2 x 1 = 2</li><li>Vermelhas = 20 / 2 = <strong>10 formas</strong>.</li></ul></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 4: Escolher a terceira ficha &ldquo;Intrusa&rdquo; (O que eu quero - Parte 2)</h4><p>Para completar as 3 fichas da mão, falta puxar 1 ficha que não seja vermelha. Quantas &ldquo;Não Vermelhas&rdquo; existem lá dentro? Existem 5 (as 3 azuis + as 2 verdes). Como só precisamos puxar uma única ficha, a conta é direta: temos <strong>5 opções</strong>.</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 5: Juntar tudo e descobrir a Probabilidade final</h4><p>Pela regra do &ldquo;E&rdquo; na matemática, nós multiplicamos os eventos (2 Vermelhas E 1 Intrusa): 10 x 5 = <strong>50 combinações perfeitas para nós</strong>.</p><p>Agora montamos a fração da Probabilidade:</p><div class=\"formula\">Probabilidade = (O que eu quero) / (Total) = 50 / 120</div><p>Para simplificar, cortamos um zero de cima e um zero de baixo (dividindo ambos por 10):</p><div class=\"formula\">Resultado = <strong>5 / 12</strong></div></div></section><section class=\"bloco-analise\"><h3 class=\"bloco-titulo\">Análise das Alternativas</h3><ul class=\"analise-lista\"><li class=\"alt-incorreta\"><strong>A)</strong> Incorreta. Típica armadilha para o candidato que calcula a probabilidade multiplicando as frações diretas, mas esquece de permutar a ordem em que as fichas saíram.</li><li class=\"alt-incorreta\"><strong>B)</strong> Incorreta. Erro ao somar eventos isolados em vez de usar o princípio multiplicativo da combinatória.</li><li class=\"alt-correta\"><strong>C) Correta.</strong> Demonstra o cálculo perfeito das combinações favoráveis (50) em relação ao total possível (120).</li><li class=\"alt-incorreta\"><strong>D)</strong> Incorreta. O candidato pode ter tentado somar os totais de fichas na emoção do momento, fugindo totalmente da fórmula de probabilidade.</li></ul></section><section class=\"bloco-atencao\"><h3 class=\"bloco-titulo\">⚠ Atenção na Prova (Dica IDECAN)</h3><p>Muito cuidado com a palavra &ldquo;EXATAMENTE&rdquo;! Se a questão diz &ldquo;puxar 3 fichas e ter <strong>pelo menos</strong> 2 vermelhas&rdquo;, você teria que calcular o cenário de 2 vermelhas E TAMBÉM o cenário de 3 vermelhas, somando os dois depois. Mas como ela disse &ldquo;exatamente&rdquo;, ela engessou a regra. A sua obrigação imediata é lembrar que sobrou 1 vaga na mão do sorteador, e que essa vaga precisa ser preenchida por &ldquo;qualquer coisa que não seja vermelha&rdquo;. Muitos candidatos acham as 10 formas das vermelhas no Passo 3 e esquecem de multiplicar pela 3&ordf; ficha, errando o problema por bobeira!</p></section>"}, {"numero": 10, "ano": "2025", "banca": "IDECAN", "orgao": "CBM-DF", "prova": "IDECAN - 2025 - CBM-DF - Bombeiro Militar Geral de Condutor e Operador de Viaturas", "enunciado": "Em uma piscina de formato circular será colocada uma proteção de lona em sua superfície. Sabendo que esta possui 6&pi; m de comprimento, a quantidade de m&sup2; de lona necessária para cobrir a superfície dessa piscina será de:", "alternativas": {"A": "2&pi; m2", "B": "9&pi; m2", "C": "4&pi; m2", "D": "16&pi; m2"}, "correta": "B", "topicoEdital": "Matemática: Geometria (Perímetros e áreas de figuras planas).", "comentarioHtml": "<span class=\"badge-gabarito\">GABARITO: B</span><section class=\"bloco-topico\"><h3 class=\"bloco-titulo\">Tópico do Edital</h3><p class=\"topico-texto\">Matemática: Geometria (Perímetros e áreas de figuras planas).</p></section><section class=\"bloco-contexto\"><h3 class=\"bloco-titulo\">Contextualização e Fundamento</h3><p>Resolver questões de geometria circular exige diferenciar muito bem a &ldquo;borda&rdquo; do &ldquo;miolo&rdquo; da figura.</p><p>Quando a banca fala em &ldquo;comprimento&rdquo; da piscina, ela está se referindo ao perímetro (a borda externa). Imagine que você está caminhando exatamente em cima da linha que contorna a água. A fórmula que rege o tamanho dessa borda é <strong>C = 2 x &pi; x R</strong>.</p><p>Já a lona vai cobrir a &ldquo;superfície&rdquo;, ou seja, a área interna (o miolo) da piscina. A fórmula matemática para descobrir o tamanho dessa superfície é <strong>A = &pi; x R&sup2;</strong>.</p><p>Perceba que as duas fórmulas dependem de um único protagonista: o Raio (R). O raio é a distância reta do centro exato da piscina até a borda. O nosso trabalho aqui será usar a informação da borda para descobrir o raio e, em seguida, inserir esse raio na fórmula da área.</p></section><section class=\"bloco-passos\"><h3 class=\"bloco-titulo\">Passo a Passo</h3><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 1: Descobrir o Raio (R) usando o Comprimento</h4><p>O enunciado forneceu o comprimento total: 6&pi;. A fórmula do comprimento é:</p><div class=\"formula\">C = 2 x &pi; x R</div><p>Igualando a fórmula ao valor que a banca entregou:</p><div class=\"formula\">2 x &pi; x R = 6&pi;</div><p>Para deixar a letra R sozinha de um lado, passamos o bloco &ldquo;2 x &pi;&rdquo; para o outro lado dividindo:</p><div class=\"formula\">R = 6&pi; / 2&pi;</div><p>Aqui a mágica de simplificação acontece: nós cortamos o símbolo &pi; de cima com o símbolo &pi; de baixo. Sobra apenas a divisão simples dos números inteiros!</p><div class=\"formula\">R = 6 / 2 = <strong>3 metros</strong></div><p>(Descobrimos o raio!).</p></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 2: Calcular a Área da superfície</h4><p>Agora que temos o valor do raio, aplicamos a fórmula da área para descobrir o tamanho da lona:</p><div class=\"formula\">Área = &pi; x R&sup2;</div><p>Substituindo a letra R pelo número 3:</p><div class=\"formula\">Área = &pi; x 3&sup2;</div><p>Resolvendo a potência (3 x 3):</p><div class=\"formula\">Área = <strong>9&pi;</strong></div><p>A quantidade de lona necessária será exatamente de 9&pi; metros quadrados.</p></div></section><section class=\"bloco-analise\"><h3 class=\"bloco-titulo\">Análise das Alternativas</h3><ul class=\"analise-lista\"><li class=\"alt-incorreta\"><strong>A)</strong> Incorreta. O candidato pode ter montado a equação errada e dividido o 6&pi; por 3, esbarrando nesse número sem aplicar a fórmula da área.</li><li class=\"alt-correta\"><strong>B) Correta.</strong> Demonstra o cálculo perfeito de descoberta do raio (3) e sua elevação ao quadrado direto na fórmula da área.</li><li class=\"alt-incorreta\"><strong>C)</strong> Incorreta. Erro fatal de matemática básica ao calcular a potência. O candidato confunde &ldquo;3&sup2;&rdquo; (que é 3 x 3 = 9) com &ldquo;3 x 2&rdquo;, encontrando o valor 6, ou acaba cometendo erros na primeira divisão e achando um raio igual a 2.</li><li class=\"alt-incorreta\"><strong>D)</strong> Incorreta. O candidato confundiu o comprimento da circunferência com o diâmetro da figura, gerando um raio incorreto de 4 e elevando-o ao quadrado.</li></ul></section><section class=\"bloco-atencao\"><h3 class=\"bloco-titulo\">⚠ Atenção na Prova (Dica IDECAN)</h3><p>Nunca tenha pressa para substituir o símbolo &ldquo;&pi;&rdquo; pelo número 3,14! Muitos candidatos ansiosos perdem preciosos minutos de prova fazendo multiplicações complexas com vírgula (6 x 3,14 = 18,84), apenas para descobrir no final do cálculo que as alternativas da banca mantiveram o símbolo &ldquo;&pi;&rdquo; intacto.</p><p>A estratégia oficial da geometria em concursos objetivos é: leia as alternativas rapidamente antes de sequer encostar a caneta no papel. Se elas contêm o &ldquo;&pi;&rdquo;, você deve tratá-lo como uma variável intocável (como se fosse a letra X). Você carrega o símbolo até o final da conta para que ele seja cortado ou mantido na resposta, poupando seu cérebro de contas decimais desnecessárias!</p></section>"}, {"numero": 11, "ano": "2025", "banca": "IDECAN", "orgao": "CBM-DF", "prova": "IDECAN - 2025 - CBM-DF - Bombeiro Militar Geral de Condutor e Operador de Viaturas", "enunciado": "Um fabricante de perfumes está desenvolvendo duas embalagens em formato cilíndrico, uma para o perfume feminino e outra para o masculino, com raios 3 cm e 2 cm, respectivamente. Sabendo que ambas possuem o mesmo volume e que a altura da embalagem feminina tem 10 cm a menos que a masculina, a altura da embalagem feminina, em cm, é:", "alternativas": {"A": "5 cm", "B": "6 cm", "C": "8 cm", "D": "9 cm"}, "correta": "C", "topicoEdital": "Matemática: Geometria (Volumes de sólidos geométricos).", "comentarioHtml": "<span class=\"badge-gabarito\">GABARITO: C</span><section class=\"bloco-topico\"><h3 class=\"bloco-titulo\">Tópico do Edital</h3><p class=\"topico-texto\">Matemática: Geometria (Volumes de sólidos geométricos).</p></section><section class=\"bloco-contexto\"><h3 class=\"bloco-titulo\">Contextualização e Fundamento</h3><p>Comparar volumes na geometria é como despejar a mesma quantidade exata de água em dois copos diferentes. O perfume feminino fica em um vidro mais largo (raio de 3 cm). O perfume masculino fica em um vidro mais estreito (raio de 2 cm). Pela lógica, se os dois guardam o mesmo tanto de líquido, o vidro mais estreito precisa compensar sendo muito mais alto.</p><p>O volume de um cilindro é calculado pela fórmula da área da base multiplicada pela altura: <strong>Volume = &pi; x R&sup2; x H</strong>.</p><p>O segredo dessas questões é não se assustar com o símbolo &ldquo;&pi;&rdquo; (Pi). Quando a banca diz que os dois volumes são &ldquo;iguais&rdquo;, nós colocamos uma conta de frente para a outra. O símbolo &ldquo;&pi;&rdquo; aparecerá dos dois lados e nós vamos simplesmente cortá-lo, transformando o problema de geometria espacial em uma equação simples de primeiro grau.</p></section><section class=\"bloco-passos\"><h3 class=\"bloco-titulo\">Passo a Passo</h3><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 1: Organizar os dados de cada embalagem</h4><p>Vamos definir as medidas do perfume feminino:</p><ul class=\"lista-passo\"><li>Raio (R) = 3</li><li>Altura = Vamos chamar apenas de <strong>H</strong>.</li><li>Fórmula do Volume: &pi; x 3&sup2; x H &rarr; <strong>Volume = 9 x &pi; x H</strong></li></ul><p>Vamos definir as medidas do perfume masculino:</p><ul class=\"lista-passo\"><li>Raio (R) = 2</li><li>Altura = O enunciado diz que a feminina tem 10 cm a menos. Logo, a masculina é a feminina mais 10. Altura = <strong>(H + 10)</strong>.</li><li>Fórmula do Volume: &pi; x 2&sup2; x (H + 10) &rarr; <strong>Volume = 4 x &pi; x (H + 10)</strong></li></ul></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 2: Igualar os volumes (A equação)</h4><p>A banca afirmou que os volumes são iguais. Então colocamos o resultado feminino de um lado e o masculino do outro:</p><div class=\"formula\">9 x &pi; x H = 4 x &pi; x (H + 10)</div></div><div class=\"passo\"><h4 class=\"passo-titulo\">Passo 3: Resolver a equação</h4><p>Como o símbolo &ldquo;&pi;&rdquo; está multiplicando tudo dos dois lados da igualdade, podemos cancelá-lo (cortá-lo):</p><div class=\"formula\">9H = 4 x (H + 10)</div><p>Fazemos o &ldquo;chuveirinho&rdquo; (multiplicação distributiva) com o 4 do lado direito:</p><div class=\"formula\">9H = 4H + 40</div><p>Passamos o 4H para o lado esquerdo subtraindo:</p><div class=\"formula\">9H - 4H = 40 &rarr; 5H = 40</div><p>Passamos o 5 dividindo o 40:</p><div class=\"formula\">H = 40 / 5 = <strong>8 cm</strong></div><p>Descobrimos que a altura do perfume feminino (que chamamos de H) é de 8 cm.</p></div></section><section class=\"bloco-analise\"><h3 class=\"bloco-titulo\">Análise das Alternativas</h3><ul class=\"analise-lista\"><li class=\"alt-incorreta\"><strong>A)</strong> Incorreta. O candidato pode ter dividido os valores de forma direta sem elevar os raios ao quadrado na fórmula do volume.</li><li class=\"alt-incorreta\"><strong>B)</strong> Incorreta. Fruto de erro de conta ao fazer a distribuição (chuveirinho) e esquecer de multiplicar o 4 pelo 10, resolvendo a equação como 9H = 4H + 10.</li><li class=\"alt-correta\"><strong>C) Correta.</strong> Demonstra o equacionamento perfeito das fórmulas de volume e a descoberta correta da incógnita H.</li><li class=\"alt-incorreta\"><strong>D)</strong> Incorreta. Um pequeno erro de cálculo na hora de subtrair 9H - 4H ou arredondamento incorreto na divisão final.</li></ul></section><section class=\"bloco-atencao\"><h3 class=\"bloco-titulo\">⚠ Atenção na Prova (Dica IDECAN)</h3><p>Sempre que a banca comparar dois objetos geométricos (sejam cilindros, caixas ou cones) e disser que <strong>possuem o mesmo volume</strong>, o seu foco não deve ser calcular o resultado final do objeto isolado, mas sim montar uma &ldquo;balança matemática&rdquo;.</p><p>A IDECAN adora esse tipo de questão porque o candidato inexperiente tenta inventar um volume (como 100 ml) para tentar encaixar as alternativas uma por uma. Monte a igualdade e corte tudo o que for repetido dos dois lados (como fizemos com o &pi;). Uma conta que parecia assustadora com letras gregas e potências vira uma continha de &ldquo;9 - 4 = 5&rdquo; no seu rascunho. Confie na álgebra!</p></section>"}];
+
+  const TOTAL = questoes.length; // 11
+  const MINIMO_ACERTOS = 4; // 30% de 11 -> precisa de pelo menos 4 (36,4%)
+  const STORAGE_KEY = "tropaElitePMES_treinamento14_idecan_v1";
+
+  /* =====================================================================
+     ESTADO
+     ===================================================================== */
+  let estado = {
+    respostas: new Array(TOTAL).fill(null), // {escolha:'A', correta:true/false}
+    indiceAtual: 0,
+    missaoIniciada: false,
+    missaoFinalizada: false
+  };
+
+  /* =====================================================================
+     ELEMENTOS
+     ===================================================================== */
+  const el = {
+    telaInicial: document.getElementById("tela-inicial"),
+    telaMissao: document.getElementById("tela-missao"),
+    telaResultado: document.getElementById("tela-resultado"),
+    telaRevisao: document.getElementById("tela-revisao"),
+    btnIniciar: document.getElementById("btn-iniciar-missao"),
+    questaoNav: document.getElementById("questao-nav"),
+    statusAcertos: document.getElementById("status-acertos"),
+    statusErros: document.getElementById("status-erros"),
+    statusPercentual: document.getElementById("status-percentual"),
+    questaoTitulo: document.getElementById("questao-titulo"),
+    questaoMeta: document.getElementById("questao-meta"),
+    questaoEnunciado: document.getElementById("questao-enunciado"),
+    questaoAlternativas: document.getElementById("questao-alternativas"),
+    feedbackPanel: document.getElementById("feedback-panel"),
+    gabaritoPanel: document.getElementById("gabarito-panel"),
+    gabaritoComentario: document.getElementById("gabarito-comentario"),
+    btnAnterior: document.getElementById("btn-anterior"),
+    btnProxima: document.getElementById("btn-proxima"),
+    btnFinalizar: document.getElementById("btn-finalizar"),
+    headerProgressoTexto: document.getElementById("header-progresso-texto"),
+    headerProgressTrack: document.getElementById("header-progress-track"),
+    headerProgressFill: document.getElementById("header-progress-fill"),
+    resultadoStatus: document.getElementById("resultado-status"),
+    resultadoSub: document.getElementById("resultado-sub"),
+    resultadoTag: document.getElementById("resultado-tag"),
+    resultadoAcertos: document.getElementById("resultado-acertos"),
+    resultadoErros: document.getElementById("resultado-erros"),
+    resultadoMsg: document.getElementById("resultado-msg"),
+    gaugeArc: document.getElementById("gauge-arc"),
+    gaugeTexto: document.getElementById("gauge-texto"),
+    btnRevisarMissao: document.getElementById("btn-revisar-missao"),
+    btnRefazerTreinamento: document.getElementById("btn-refazer-treinamento"),
+    revisaoLista: document.getElementById("revisao-lista"),
+    btnVoltarResultado: document.getElementById("btn-voltar-resultado"),
+    modalRetomada: document.getElementById("modal-retomada"),
+    btnContinuarMissao: document.getElementById("btn-continuar-missao"),
+    btnReiniciarDoZero: document.getElementById("btn-reiniciar-do-zero"),
+    modalConfirmaReset: document.getElementById("modal-confirma-reset"),
+    btnConfirmaReset: document.getElementById("btn-confirma-reset"),
+    btnCancelaReset: document.getElementById("btn-cancela-reset"),
+    anuncioLive: document.getElementById("anuncio-live")
+  };
+
+  /* =====================================================================
+     PERSISTÊNCIA (localStorage)
+     ===================================================================== */
+  function salvarProgresso(){
+    try{
+      const payload = {
+        respostas: estado.respostas,
+        indiceAtual: estado.indiceAtual,
+        missaoIniciada: estado.missaoIniciada,
+        missaoFinalizada: estado.missaoFinalizada
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    }catch(e){ /* armazenamento indisponível - segue sem persistir */ }
+  }
+
+  function carregarProgresso(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return null;
+      const dados = JSON.parse(raw);
+      if(!dados || !Array.isArray(dados.respostas) || dados.respostas.length !== TOTAL) return null;
+      return dados;
+    }catch(e){ return null; }
+  }
+
+  function limparProgresso(){
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+  }
+
+  function existeProgressoRelevante(dados){
+    if(!dados) return false;
+    return dados.missaoIniciada && dados.respostas.some(r => r !== null);
+  }
+
+  /* =====================================================================
+     UTILITÁRIOS
+     ===================================================================== */
+  function anunciar(msg){
+    el.anuncioLive.textContent = "";
+    window.setTimeout(()=>{ el.anuncioLive.textContent = msg; }, 30);
+  }
+
+  function contarRespondidas(){
+    return estado.respostas.filter(r => r !== null).length;
+  }
+  function contarAcertos(){
+    return estado.respostas.filter(r => r && r.correta).length;
+  }
+  function contarErros(){
+    return estado.respostas.filter(r => r && !r.correta).length;
+  }
+  function calcularPercentual(acertos){
+    const p = (acertos / TOTAL) * 100;
+    return Math.round(p * 10) / 10; // 1 casa decimal, sem arredondar para múltiplos de 10
+  }
+
+  /* =====================================================================
+     RENDERIZAÇÃO: NAVEGADOR DE QUESTÕES (01..11)
+     ===================================================================== */
+  function renderizarQuestaoNav(){
+    el.questaoNav.innerHTML = "";
+    questoes.forEach((q, idx)=>{
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const numFmt = String(q.numero).padStart(2,"0");
+      btn.textContent = numFmt;
+      const resposta = estado.respostas[idx];
+      let descEstado = "não respondida";
+      if(idx === estado.indiceAtual){
+        btn.setAttribute("aria-current","true");
+      }
+      if(resposta){
+        if(resposta.correta){ btn.classList.add("resp-correta"); descEstado = "respondida corretamente"; }
+        else{ btn.classList.add("resp-incorreta"); descEstado = "respondida incorretamente"; }
+      }
+      btn.setAttribute("aria-label", `Questão ${numFmt}, ${descEstado}`);
+      btn.addEventListener("click", ()=> irParaQuestao(idx));
+      el.questaoNav.appendChild(btn);
+    });
+  }
+
+  /* =====================================================================
+     RENDERIZAÇÃO: PAINEL DE STATUS E BARRA DE PROGRESSO
+     ===================================================================== */
+  function atualizarProgresso(){
+    const respondidas = contarRespondidas();
+    const acertos = contarAcertos();
+    const erros = contarErros();
+    const percentualParcial = respondidas === 0 ? 0 : calcularPercentual(acertos);
+
+    el.statusAcertos.textContent = acertos;
+    el.statusErros.textContent = erros;
+    el.statusPercentual.textContent = (respondidas === 0 ? "0" : percentualParcial.toFixed(1).replace(".",",")) + "%";
+
+    el.headerProgressoTexto.textContent = `${respondidas} de ${TOTAL} questões respondidas`;
+    el.headerProgressTrack.classList.add("ativo");
+    const progressoBarra = (respondidas / TOTAL) * 100;
+    el.headerProgressFill.style.width = progressoBarra + "%";
+
+    renderizarQuestaoNav();
+  }
+
+  /* =====================================================================
+     RENDERIZAÇÃO: QUESTÃO ATUAL
+     ===================================================================== */
+  function renderizarQuestao(focar){
+    const idx = estado.indiceAtual;
+    const q = questoes[idx];
+    const resposta = estado.respostas[idx];
+    const numFmt = String(q.numero).padStart(2,"0");
+
+    el.questaoTitulo.textContent = `Questão ${numFmt} de ${TOTAL}`;
+
+    el.questaoMeta.innerHTML = "";
+    [
+      ["Ano", q.ano], ["Banca", q.banca], ["Órgão", q.orgao], ["Prova", q.prova]
+    ].forEach(([rotulo,valor])=>{
+      const span = document.createElement("span");
+      span.className = "tag-meta";
+      span.textContent = `${rotulo}: ${valor}`;
+      el.questaoMeta.appendChild(span);
+    });
+
+    el.questaoEnunciado.innerHTML = q.enunciado;
+
+    // Alternativas
+    el.questaoAlternativas.innerHTML = '<legend class="sr-only">Selecione a alternativa correta</legend>';
+    ["A","B","C","D"].forEach(letra=>{
+      const wrap = document.createElement("div");
+      wrap.className = "alt-opcao";
+      const inputId = `alt-${idx}-${letra}`;
+
+      const label = document.createElement("label");
+      label.setAttribute("for", inputId);
+
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = `questao-${idx}`;
+      input.id = inputId;
+      input.value = letra;
+      input.disabled = !!resposta;
+      if(resposta && resposta.escolha === letra){ input.checked = true; }
+
+      const letraSpan = document.createElement("span");
+      letraSpan.className = "alt-letra";
+      letraSpan.textContent = letra + ")";
+
+      const textoSpan = document.createElement("span");
+      textoSpan.className = "alt-texto";
+      textoSpan.innerHTML = q.alternativas[letra];
+
+      label.appendChild(input);
+      label.appendChild(letraSpan);
+      label.appendChild(textoSpan);
+      wrap.appendChild(label);
+
+      if(resposta){
+        wrap.classList.add("desabilitada");
+        if(letra === q.correta){
+          wrap.classList.add("opcao-correta");
+          const icone = document.createElement("span");
+          icone.className = "alt-status-icone ok";
+          icone.textContent = "✔ Correta";
+          wrap.appendChild(icone);
+        } else if(letra === resposta.escolha){
+          wrap.classList.add("opcao-incorreta-marcada");
+          const icone = document.createElement("span");
+          icone.className = "alt-status-icone erro";
+          icone.textContent = "✘ Incorreta";
+          wrap.appendChild(icone);
+        }
+        if(letra === resposta.escolha){ wrap.classList.add("escolhida"); }
+      }
+
+      input.addEventListener("change", ()=> selecionarAlternativa(letra));
+      el.questaoAlternativas.appendChild(wrap);
+    });
+
+    // Feedback + Gabarito
+    if(resposta){
+      mostrarFeedback(resposta, q);
+      mostrarGabarito(q);
+    } else {
+      el.feedbackPanel.hidden = true;
+      el.feedbackPanel.innerHTML = "";
+      el.gabaritoPanel.hidden = true;
+      el.gabaritoComentario.innerHTML = "";
+    }
+
+    // Botões de navegação
+    el.btnAnterior.disabled = (idx === 0);
+    const ultimaQuestao = (idx === TOTAL - 1);
+    if(ultimaQuestao){
+      el.btnProxima.hidden = true;
+      el.btnFinalizar.hidden = false;
+    } else {
+      el.btnProxima.hidden = false;
+      el.btnFinalizar.hidden = true;
+    }
+
+    atualizarProgresso();
+
+    if(focar){
+      el.questaoTitulo.focus();
+    }
+  }
+
+  function mostrarFeedback(resposta, q){
+    el.feedbackPanel.hidden = false;
+    if(resposta.correta){
+      el.feedbackPanel.className = "feedback-panel acerto";
+      el.feedbackPanel.innerHTML = "✔ ALVO ATINGIDO — RESPOSTA CORRETA";
+    } else {
+      el.feedbackPanel.className = "feedback-panel erro";
+      el.feedbackPanel.innerHTML = "✘ ALVO NÃO ATINGIDO — RESPOSTA INCORRETA" +
+        `<span class="feedback-gabarito-correto">Gabarito correto: alternativa ${q.correta}</span>`;
+    }
+  }
+
+  function mostrarGabarito(q){
+    el.gabaritoPanel.hidden = false;
+    el.gabaritoComentario.innerHTML = q.comentarioHtml;
+  }
+
+  /* =====================================================================
+     AÇÕES
+     ===================================================================== */
+  function selecionarAlternativa(letra){
+    const idx = estado.indiceAtual;
+    if(estado.respostas[idx]) return; // já respondida - impede resposta dupla
+
+    const q = questoes[idx];
+    const correta = (letra === q.correta);
+    estado.respostas[idx] = { escolha: letra, correta: correta };
+    salvarProgresso();
+    renderizarQuestao(false);
+    anunciar(correta ? "Resposta correta. Alvo atingido." : `Resposta incorreta. Gabarito correto: alternativa ${q.correta}.`);
+  }
+
+  function irParaQuestao(idx){
+    if(idx < 0 || idx >= TOTAL) return;
+    estado.indiceAtual = idx;
+    salvarProgresso();
+    renderizarQuestao(true);
+  }
+
+  function finalizarMissao(){
+    const pendentes = [];
+    estado.respostas.forEach((r, i)=>{ if(r === null) pendentes.push(i); });
+    if(pendentes.length > 0){
+      anunciar(`Ainda faltam ${pendentes.length} questão(ões) para responder.`);
+      alert(`Ainda faltam ${pendentes.length} questão(ões) sem resposta. Você será direcionado à primeira questão pendente.`);
+      irParaQuestao(pendentes[0]);
+      return;
+    }
+    estado.missaoFinalizada = true;
+    salvarProgresso();
+    mostrarTela("resultado");
+    renderizarResultado();
+  }
+
+  function reiniciarMissao(){
+    estado = {
+      respostas: new Array(TOTAL).fill(null),
+      indiceAtual: 0,
+      missaoIniciada: false,
+      missaoFinalizada: false
+    };
+    limparProgresso();
+    mostrarTela("inicial");
+  }
+
+  /* =====================================================================
+     TELAS
+     ===================================================================== */
+  function mostrarTela(nome){
+    el.telaInicial.hidden = (nome !== "inicial");
+    el.telaMissao.hidden = (nome !== "missao");
+    el.telaResultado.hidden = (nome !== "resultado");
+    el.telaRevisao.hidden = (nome !== "revisao");
+    el.headerProgressTrack.classList.toggle("ativo", nome === "missao");
+    window.scrollTo({top:0, behavior:"auto"});
+  }
+
+  function iniciarMissao(){
+    estado.missaoIniciada = true;
+    if(estado.indiceAtual >= TOTAL) estado.indiceAtual = 0;
+    salvarProgresso();
+    mostrarTela("missao");
+    renderizarQuestao(true);
+  }
+
+  function renderizarResultado(){
+    const acertos = contarAcertos();
+    const erros = contarErros();
+    const percentual = calcularPercentual(acertos);
+    const missaoConcluida = acertos >= MINIMO_ACERTOS;
+
+    el.resultadoAcertos.textContent = acertos;
+    el.resultadoErros.textContent = erros;
+
+    const percTexto = percentual.toFixed(1).replace(".", ",") + "%";
+    el.gaugeTexto.textContent = percTexto;
+
+    const raio = 78;
+    const circunferencia = 2 * Math.PI * raio;
+    const offset = circunferencia - (percentual/100) * circunferencia;
+    el.gaugeArc.setAttribute("stroke-dasharray", circunferencia.toFixed(2));
+    el.gaugeArc.setAttribute("stroke-dashoffset", circunferencia.toFixed(2));
+    requestAnimationFrame(()=>{
+      el.gaugeArc.style.transition = "stroke-dashoffset .6s ease";
+      el.gaugeArc.setAttribute("stroke-dashoffset", offset.toFixed(2));
+    });
+
+    if(missaoConcluida){
+      el.resultadoTag.textContent = "Missão";
+      el.resultadoStatus.textContent = "Missão Concluída";
+      el.resultadoStatus.className = "resultado-status concluida";
+      el.resultadoSub.textContent = "Requisito Alcançado — Parabéns pela Missão! Aguarde o próximo treinamento.";
+      el.gaugeArc.setAttribute("stroke", "#3cb86a");
+      el.resultadoMsg.className = "resultado-msg ok selo-missao";
+      el.resultadoMsg.innerHTML = `<strong>Parabéns!</strong> Você atingiu ${acertos} de ${TOTAL} acertos (${percTexto}), superando o mínimo de 30% exigido (4 acertos). Continue revisando os gabaritos comentados para fixar ainda mais o conteúdo antes do próximo treinamento.`;
+    } else {
+      el.resultadoTag.textContent = "Missão";
+      el.resultadoStatus.textContent = "Missão Falhou";
+      el.resultadoStatus.className = "resultado-status falhou";
+      el.resultadoSub.textContent = "Requisito Não Alcançado";
+      el.gaugeArc.setAttribute("stroke", "#c1392b");
+      el.resultadoMsg.className = "resultado-msg falha";
+      el.resultadoMsg.innerHTML = `Você não alcançou o mínimo de 30% nesta tentativa (eram necessários pelo menos ${MINIMO_ACERTOS} acertos de ${TOTAL}; você teve ${acertos}). Revise os gabaritos comentados, identifique os pontos de dificuldade e refaça o treinamento.`;
+    }
+
+    anunciar(missaoConcluida ? "Missão concluída. Requisito alcançado." : "Missão falhou. Requisito não alcançado.");
+  }
+
+  function renderizarRevisao(){
+    el.revisaoLista.innerHTML = "";
+    questoes.forEach((q, idx)=>{
+      const resposta = estado.respostas[idx];
+      const li = document.createElement("li");
+      li.className = "revisao-item " + (resposta && resposta.correta ? "ok" : "errou");
+      const numFmt = String(q.numero).padStart(2,"0");
+
+      const info = document.createElement("div");
+      info.className = "revisao-info";
+      info.innerHTML = `<strong>Questão ${numFmt}</strong><br>Sua resposta: ${resposta ? resposta.escolha : "—"} &middot; `+
+        `Gabarito: ${q.correta} &middot; ${resposta && resposta.correta ? "Acertou" : "Errou"}`;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-mini";
+      btn.textContent = "Reabrir";
+      btn.addEventListener("click", ()=>{
+        estado.indiceAtual = idx;
+        salvarProgresso();
+        mostrarTela("missao");
+        renderizarQuestao(true);
+      });
+
+      li.appendChild(info);
+      li.appendChild(btn);
+      el.revisaoLista.appendChild(li);
+    });
+  }
+
+  /* =====================================================================
+     MODAIS
+     ===================================================================== */
+  function abrirModal(modalEl){
+    modalEl.hidden = false;
+    const primeiroBtn = modalEl.querySelector("button");
+    if(primeiroBtn) primeiroBtn.focus();
+  }
+  function fecharModal(modalEl){
+    modalEl.hidden = true;
+  }
+
+  document.addEventListener("keydown", (e)=>{
+    if(e.key === "Escape"){
+      if(!el.modalRetomada.hidden) fecharModal(el.modalRetomada);
+      if(!el.modalConfirmaReset.hidden) fecharModal(el.modalConfirmaReset);
+    }
+  });
+
+  /* =====================================================================
+     EVENTOS
+     ===================================================================== */
+  el.btnIniciar.addEventListener("click", iniciarMissao);
+  el.btnAnterior.addEventListener("click", ()=> irParaQuestao(estado.indiceAtual - 1));
+  el.btnProxima.addEventListener("click", ()=> irParaQuestao(estado.indiceAtual + 1));
+  el.btnFinalizar.addEventListener("click", finalizarMissao);
+
+  el.btnRevisarMissao.addEventListener("click", ()=>{
+    mostrarTela("revisao");
+    renderizarRevisao();
+  });
+  el.btnVoltarResultado.addEventListener("click", ()=>{
+    mostrarTela("resultado");
+  });
+
+  el.btnRefazerTreinamento.addEventListener("click", ()=> abrirModal(el.modalConfirmaReset));
+  el.btnConfirmaReset.addEventListener("click", ()=>{
+    fecharModal(el.modalConfirmaReset);
+    reiniciarMissao();
+  });
+  el.btnCancelaReset.addEventListener("click", ()=> fecharModal(el.modalConfirmaReset));
+
+  el.btnContinuarMissao.addEventListener("click", ()=>{
+    fecharModal(el.modalRetomada);
+    if(estado.missaoFinalizada){
+      mostrarTela("resultado");
+      renderizarResultado();
+    } else {
+      mostrarTela("missao");
+      renderizarQuestao(true);
+    }
+  });
+  el.btnReiniciarDoZero.addEventListener("click", ()=>{
+    fecharModal(el.modalRetomada);
+    reiniciarMissao();
+  });
+
+  /* =====================================================================
+     INICIALIZAÇÃO
+     ===================================================================== */
+  function init(){
+    const dadosSalvos = carregarProgresso();
+    if(existeProgressoRelevante(dadosSalvos)){
+      // Pré-carrega o estado salvo, mas aguarda decisão do usuário no modal
+      estado.respostas = dadosSalvos.respostas;
+      estado.indiceAtual = dadosSalvos.indiceAtual || 0;
+      estado.missaoIniciada = dadosSalvos.missaoIniciada;
+      estado.missaoFinalizada = dadosSalvos.missaoFinalizada;
+
+      if(estado.missaoFinalizada){
+        mostrarTela("resultado");
+        renderizarResultado();
+      } else {
+        mostrarTela("inicial");
+      }
+      abrirModal(el.modalRetomada);
+    } else {
+      mostrarTela("inicial");
+    }
+  }
+
+  init();
+})();
+</script>
+
+</body>
+</html>
